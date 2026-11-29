@@ -119,6 +119,8 @@ tr.dh td{border:0;padding-top:12px;font-weight:600;color:var(--rind2)}
 .kind{color:var(--quiet);font-size:13px;margin-right:4px}
 .qfoot{padding:14px 20px 18px;border-top:1px solid var(--rule)}
 .big.flash{color:var(--rind2)}
+.big.pending{font-size:24px;color:var(--quiet);white-space:normal}
+input.need{outline:2px solid var(--flesh);outline-offset:1px}
 @media(prefers-reduced-motion:no-preference){.big{transition:color .2s}}
 /* bands */
 .band{padding:clamp(36px,5vw,64px) max(5vw,16px);background:var(--paper);border-top:1px solid var(--rule)}

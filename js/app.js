@@ -57,8 +57,13 @@
   const defArr = ex.arrival >= minArr ? ex.arrival : addDay(minArr, 30);
   $('arr').min = minArr;
   if (lastRate) $('arr').max = lastRate;
-  $('arr').value = defArr;
+  // 처음에는 도착일을 비워 둠 → 손님이 고르기 전에는 금액 대신 '도착일을 골라 주세요' (공유 링크로 열면 그 날짜)
+  $('arr').value = '';
+  const hasArr = () => !!$('arr').value;
+  // 도착일이 없을 때도 화면 구조(1일차·2일차…)를 만들려고 내부적으로만 defArr를 씀. 날짜·금액은 hasArr()일 때만 보여 줌
   const arrival = () => { const v = $('arr').value; return !v ? defArr : v < minArr ? minArr : v; };
+  const dayLabel = (i, d) => hasArr() ? short(d) : `${i + 1}일차`;
+  const NEED = '태국 도착일을 고르면 그 날짜 요금으로 견적이 나와요.';
   const total = () => S.golfers + S.guests;
 
   function golfNote(g, iso) {
@@ -151,11 +156,14 @@
     $('o-guests').textContent = `${S.guests}명`;
     $('o-rooms').textContent = `${S.rooms}실`;
     const arr = arrival();
-    $('period').textContent = `태국 ${S.nights}박 ${S.nights + 1}일 · ${short(arr)} ~ ${short(addDay(arr, S.nights))} · 총 ${total()}명`;
+    const on = hasArr();
+    $('period').textContent = `태국 ${S.nights}박 ${S.nights + 1}일 · ${on ? `${short(arr)} ~ ${short(addDay(arr, S.nights))}` : '도착일 미정'} · 총 ${total()}명`;
+    $('arr').classList.toggle('need', !on);
     const jw = [];
+    if (!on) jw.push(NEED);
     if (S.golfers <= (D.joinNoticeMax || 0)) jw.push(`골프 ${S.golfers}명은 다른 팀과 함께 치는 조인 라운드가 될 수 있어요. 확정할 때 안내해 드려요.`);
     if ($('arr').value && $('arr').value < minArr) jw.push('지난 날짜는 고를 수 없어서 내일 날짜로 계산했어요.');
-    if (lastRate && addDay(arr, S.nights) > lastRate) jw.push(`요금표는 ${lastRate}까지 있어요. 그 이후 날짜는 요금 확인이 필요해요.`);
+    if (on && lastRate && addDay(arr, S.nights) > lastRate) jw.push(`요금표는 ${lastRate}까지 있어요. 그 이후 날짜는 요금 확인이 필요해요.`);
     $('joinwarn').hidden = !jw.length; $('joinwarn').textContent = jw.join(' ');
 
     // 숙소: 분류 카드 → 펼친 객실 카드
@@ -167,10 +175,11 @@
     }).join('') + `<button type="button" class="card" data-group="" aria-pressed="${!cur && !S.open}"><b>숙소 없음</b><span>골프·차량만</span></button>`;
     $('subs').hidden = !open;
     const nightsList = Array.from({ length: S.nights }, (_, i) => addDay(arr, i));
-    $('subs').innerHTML = open ? `<p class="note" style="margin:0 0 8px">${open.group} 객실 선택 · 판매가 (${md(arr)}부터 ${S.nights}박 기준)</p><div class="cards">` + open.items.map(it => {
+    $('subs').innerHTML = open ? `<p class="note" style="margin:0 0 8px">${open.group} 객실 선택 · ${on ? `판매가 (${md(arr)}부터 ${S.nights}박 기준)` : '기본 판매가 (날짜에 따라 달라져요)'}</p><div class="cards">` + open.items.map(it => {
       const ps = nightsList.map(d => nightPrice({ ...it, group: open }, d).p), lo = Math.min(...ps), hi = Math.max(...ps), sum = ps.reduce((a, b) => a + b, 0);
       const per = open.type === 'villa' ? `1채 · ${it.bedrooms * D.perBedroom}명까지` : `객실당 ${D.perRoom}명`;
-      const s = `판매가 1박 ${open.reference ? '약 ' : ''}${lo === hi ? fmt(lo) : `${fmt(lo)}~${fmt(hi)}`}바트 · ${S.nights}박 ${fmt(sum)}바트 · ${per}${open.reference ? ' · 확정 시 안내' : ''}`;
+      const s = on ? `판매가 1박 ${open.reference ? '약 ' : ''}${lo === hi ? fmt(lo) : `${fmt(lo)}~${fmt(hi)}`}바트 · ${S.nights}박 ${fmt(sum)}바트 · ${per}${open.reference ? ' · 확정 시 안내' : ''}`
+        : `판매가 1박 ${open.reference ? '약 ' : ''}${fmt(it.base)}바트부터 · ${per}`;
       return `<button type="button" class="card" data-stay="${it.name}" aria-pressed="${S.stay === it.name}"><b>${it.label}</b><span>${s}</span></button>`;
     }).join('') + '</div>' : '';
     const isRoom = cur && cur.group.type === 'room';
@@ -179,7 +188,7 @@
       : isRoom && S.rooms * D.perRoom < total() ? `객실 ${S.rooms}실은 ${S.rooms * D.perRoom}명 기준이에요.` : '';
     // 계약 기간 밖이거나 블랙아웃 날짜가 끼면 안내
     let w2 = '';
-    if (cur) {
+    if (cur && on) {
       const g = cur.group, nightsList = Array.from({ length: S.nights }, (_, i) => addDay(arr, i));
       const bo = nightsList.filter(d => (g.blackout || []).includes(d));
       if (bo.length) w2 = `${g.group}: ${bo.map(md).join(', ')} 블랙아웃 기간이라 예약이 어려워요. 다른 숙소를 권해요.`;
@@ -193,20 +202,24 @@
     let h = '';
     for (let i = 1; i <= S.nights; i++) {
       const d = addDay(arr, i), we = isWeekend(d), g = rateOn(findGolf(S.golf[i]), d);
-      const h27 = is27(i, g), price = g ? `${h27 ? '27홀' : '18홀'} 1인 ${fmt(golfPrice(g, we, h27))}바트` : '', note = g ? golfNote(g, d) : '';
+      const h27 = is27(i, g);
+      const price = !g ? '' : on ? `${h27 ? '27홀' : '18홀'} 1인 ${fmt(golfPrice(g, we, h27))}바트`
+        : `${h27 ? '27홀' : '18홀'} 1인 주중 ${fmt(golfPrice(g, false, h27))} · 주말 ${fmt(golfPrice(g, true, h27))}바트`;
+      const note = g && on ? golfNote(g, d) : '';
       const hb = g ? `<div class="holes">${[18, 27].map(n => `<button type="button" data-hday="${i}" data-h="${n}" aria-pressed="${(n === 27) === h27}" ${n === 27 && !hasNine(g) ? 'disabled title="9홀 요금 없음"' : ''}>${n}홀</button>`).join('')}</div>` : '';
-      h += `<div class="day ${S.active === i ? 'on' : ''}" data-act="${i}"><div class="d">${short(d)}<span class="tag ${we ? 'we' : ''}">${we ? '주말' : '주중'}</span>${i === S.nights ? '<span class="tag">출국일</span>' : ''}</div>`
-        + `<div><div class="gsel"><select data-day="${i}" aria-label="${short(d)} 골프장">${opts(S.golf[i])}</select>${hb}</div>`
+      h += `<div class="day ${S.active === i ? 'on' : ''}" data-act="${i}"><div class="d">${dayLabel(i, d)}${on ? `<span class="tag ${we ? 'we' : ''}">${we ? '주말' : '주중'}</span>` : ''}${i === S.nights ? '<span class="tag">출국일</span>' : ''}</div>`
+        + `<div><div class="gsel"><select data-day="${i}" aria-label="${dayLabel(i, d)} 골프장">${opts(S.golf[i])}</select>${hb}</div>`
         + (price || note ? `<p class="note" style="margin:4px 0 0">${price}${note ? ` <span style="color:var(--warn)">${note}</span>` : ''}</p>` : '') + '</div></div>';
     }
     $('days').innerHTML = h;
 
     // 골프장 카드: 고른 날짜(주중/주말) 기준 1인 요금
-    const ad = addDay(arr, S.active), awe = isWeekend(ad);
-    $('gcount').textContent = `${D.golf.length}곳 · ${md(ad)} ${awe ? '주말' : '주중'} 요금 기준`;
+    // 도착일이 없으면 기본(성수기) 주중 요금
+    const ad = addDay(arr, S.active), awe = on && isWeekend(ad);
+    $('gcount').textContent = on ? `${D.golf.length}곳 · ${md(ad)} ${awe ? '주말' : '주중'} 요금 기준` : `${D.golf.length}곳 · 주중 기본 요금 (주말·기간별로 달라요)`;
     $('courses').innerHTML = D.golf.map((g0, i) => {
-      const g = rateOn(g0, ad);
-      const used = Object.entries(S.golf).filter(([k, v]) => v === g.name && Number(k) <= S.nights).map(([k]) => md(addDay(arr, Number(k))));
+      const g = on ? rateOn(g0, ad) : g0;
+      const used = Object.entries(S.golf).filter(([k, v]) => v === g.name && Number(k) <= S.nights).map(([k]) => on ? md(addDay(arr, Number(k))) : `${Number(k) + 1}일차`);
       const p = awe ? g.weekend : g.weekday, tag = golfTag(g);
       return `<button type="button" class="course" data-course="${g.name}" aria-pressed="${used.length > 0}">${g.photo ? `<img src="${g.photo}" alt="${g.name}" loading="lazy">` : thumb(i, used.length > 0)}${tag ? `<span class="badge">${tag}</span>` : ''}${used.length ? `<span class="used">${used.join(' · ')}</span>` : ''}`
         + `<div class="cb"><b>${g.name}</b><span class="pr">1인 <strong>${fmt(p)}바트</strong> · 약 ${fmt(won(p))}원</span>`
@@ -234,14 +247,16 @@
         h += `<tr><td><span class="kind">${k}</span>${n}</td><td class="n">${fmt(p)} × ${q}</td><td class="n">${fmt(q * p)}<small class="w">₩${fmt(won(q * p))}</small></td></tr>`;
       }
     }
-    $('lines').innerHTML = h || '<tr><td>항목을 골라 주세요.</td></tr>';
+    const on = hasArr();
+    $('lines').innerHTML = !on ? `<tr><td>${NEED}</td></tr>` : h || '<tr><td>항목을 골라 주세요.</td></tr>';
     const krw = won(sum), t = Math.max(1, total()), stay = findStay(S.stay);
     const rounds = Object.entries(S.golf).filter(([k, v]) => v && Number(k) <= S.nights).length;
-    $('krw').textContent = `₩ ${fmt(krw)}`; $('barkrw').textContent = `₩ ${fmt(krw)}`;
-    $('tot').textContent = `฿ ${fmt(sum)}`;
+    $('krw').textContent = on ? `₩ ${fmt(krw)}` : '도착일을 골라 주세요'; $('barkrw').textContent = on ? `₩ ${fmt(krw)}` : '도착일 선택';
+    $('krw').classList.toggle('pending', !on);
+    $('tot').textContent = on ? `฿ ${fmt(sum)}` : '-';
     const per = perPerson(sum, golfSum);
-    $('pp').textContent = per.text;
-    $('qwarn').hidden = !asks;
+    $('pp').textContent = on ? per.text : '-';
+    $('qwarn').hidden = !asks || !on;
     $('qwarn').textContent = `요금 확인이 필요한 항목 ${asks}개는 합계에서 빠져 있어요. 문의 주시면 확인해 드려요.`;
     $('qper').textContent = `${S.nights}박 ${S.nights + 1}일`;
     $('chips').innerHTML = [`${total()}명`, `${rounds}라운드`, stay ? stay.name : '숙소 없음', `${S.cls} ${cars}대`].map(c => `<span>${c}</span>`).join('');
@@ -254,16 +269,16 @@
 
     // 예약 문의 영역의 선택 내역
     const arr = arrival();
-    const golfLines = Object.entries(S.golf).filter(([k, v]) => v && Number(k) <= S.nights).sort((a, b) => a[0] - b[0]).map(([k, v]) => { const dd = addDay(arr, Number(k)), gg = rateOn(findGolf(v), dd); return `${md(dd)} ${golfName(gg, is27(Number(k), gg))}`; });
+    const golfLines = Object.entries(S.golf).filter(([k, v]) => v && Number(k) <= S.nights).sort((a, b) => a[0] - b[0]).map(([k, v]) => { const dd = addDay(arr, Number(k)), gg = rateOn(findGolf(v), dd); return `${on ? md(dd) : `${Number(k) + 1}일차`} ${golfName(gg, is27(Number(k), gg))}`; });
     $('summary').innerHTML = [
-      `일정: ${short(arr)} ~ ${short(addDay(arr, S.nights))} (${S.nights}박 ${S.nights + 1}일)`,
+      on ? `일정: ${short(arr)} ~ ${short(addDay(arr, S.nights))} (${S.nights}박 ${S.nights + 1}일)` : `일정: 도착일 미정 (${S.nights}박 ${S.nights + 1}일)`,
       `인원: 골프 ${S.golfers}명 + 동반 ${S.guests}명`,
       `숙소: ${stay ? `${stay.name}${stay.group.type === 'room' ? ` ${S.rooms}실` : ''}` : '없음'}`,
       `골프: ${golfLines.length ? golfLines.join(', ') : '없음'}`,
       `차량: ${S.cls} ${cars}대 · ${S.ap} 공항`,
     ].map(x => `<li>${x}</li>`).join('');
-    $('sumper').textContent = `${per.split ? `골프 1인 약 ₩ ${fmt(per.gK)} · 동반 1인 약 ₩ ${fmt(per.cK)}` : `1인 약 ₩ ${fmt(per.gK)}`} · 총 ฿ ${fmt(sum)}`;
-    $('sumkrw').textContent = `₩ ${fmt(krw)}`;
+    $('sumper').textContent = !on ? NEED : `${per.split ? `골프 1인 약 ₩ ${fmt(per.gK)} · 동반 1인 약 ₩ ${fmt(per.cK)}` : `1인 약 ₩ ${fmt(per.gK)}`} · 총 ฿ ${fmt(sum)}`;
+    $('sumkrw').textContent = on ? `₩ ${fmt(krw)}` : '';
 
     const b = $('krw'); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 220);
     return { days, sum, krw, asks, golfSum, per };
@@ -307,26 +322,26 @@
                  : `<td class="n">฿ ${fmt(p)}</td><td class="n">฿ ${fmt(q * p)}</td><td class="n">₩ ${fmt(won(q * p))}</td></tr>`);
       });
     }
-    $('shbody').innerHTML = body || '<tr><td colspan="8" class="c">위에서 일정과 항목을 골라 주세요.</td></tr>';
+    $('shbody').innerHTML = !hasArr() ? `<tr><td colspan="8" class="c">${NEED}</td></tr>` : body || '<tr><td colspan="8" class="c">위에서 일정과 항목을 골라 주세요.</td></tr>';
     const krw = won(sum);
     const info = [
       ['업체명', '수박투어', '고객명', `${esc($('nm').value.trim() || '고객')} 님`],
       ['사업자번호', C.bizNo || '', '인원', `${t}명${S.guests ? ` (골프 ${S.golfers} · 동반 ${S.guests})` : ''}`],
-      ['연락처', `한국 : ${C.korea || ''}<br>태국 : ${C.thailand || ''}<br>카카오톡 : ${D.kakaoId || ''}`, '여행 시작일', `${arr}<br><span class="sm">여행 종료일</span> ${addDay(arr, S.nights)}`],
+      ['연락처', `한국 : ${C.korea || ''}<br>태국 : ${C.thailand || ''}<br>카카오톡 : ${D.kakaoId || ''}`, '여행 시작일', hasArr() ? `${arr}<br><span class="sm">여행 종료일</span> ${addDay(arr, S.nights)}` : '미정'],
       ['계좌번호', D.bank ? esc(D.bank) : '-', '견적일 · 환율', `${todayIso()} · ${D.rate}`],
-      ['', '', '청구요금', `<b>₩ ${fmt(krw)}</b>`],
+      ['', '', '청구요금', hasArr() ? `<b>₩ ${fmt(krw)}</b>` : '-'],
     ];
     $('shinfo').innerHTML = info.map(([a, b, c, d]) => `<tr>${a ? `<th>${a}</th><td>${b}</td>` : '<td colspan="2" class="blank"></td>'}<th class="r">${c}</th><td>${d}</td></tr>`).join('');
     $('shincl').textContent = D.included;
     $('shexcl').textContent = D.excluded;
     $('shnote').textContent = `예상 견적입니다. 골프장·숙소 예약 가능 여부를 확인한 뒤 확정 견적서를 보내 드립니다.${asks ? ` 요금 확인이 필요한 ${asks}개 항목은 합계에서 빠져 있습니다.` : ''} (요금 기준일 ${D.updated} · 1바트 = ${D.rate}원)`;
-    $('shthb').textContent = `฿ ${fmt(sum)}`;
-    $('shkrw').textContent = `₩ ${fmt(krw)}`;
-    const per = perPerson(sum, golfSum);
+    const on = hasArr(), per = perPerson(sum, golfSum);
+    $('shthb').textContent = on ? `฿ ${fmt(sum)}` : '-';
+    $('shkrw').textContent = on ? `₩ ${fmt(krw)}` : '-';
     $('shperlabel').textContent = per.split ? `골프 1인 금액 (${S.golfers}명)` : `1인 금액 (${t}명 기준)`;
-    $('shpthb').textContent = `฿ ${fmt(per.gB)}`;
-    $('shpkrw').textContent = `₩ ${fmt(per.gK)}`;
-    $('shper2').hidden = !per.split;
+    $('shpthb').textContent = on ? `฿ ${fmt(per.gB)}` : '-';
+    $('shpkrw').textContent = on ? `₩ ${fmt(per.gK)}` : '-';
+    $('shper2').hidden = !per.split || !on;
     if (per.split) {
       $('shper2label').textContent = `동반 1인 금액 (${S.guests}명)`;
       $('shp2thb').textContent = `฿ ${fmt(per.cB)}`;
@@ -351,6 +366,9 @@
     const saved = { ...S };
     $('presets').innerHTML = P.map((p, i) => {
       Object.assign(S, presetState(p)); autoFill();
+      const rounds = Object.values(S.golf).filter(Boolean).length;
+      if (!hasArr()) return `<button type="button" class="card preset" data-preset="${i}"><b>${esc(p.title)}</b><span>${esc(p.desc || '')}</span>`
+        + `<span class="pp">${total()}명 · 골프 ${rounds}회 · 도착일을 고르면 1인 금액이 나와요</span></button>`;
       let sum = 0, ask = 0;
       build().days.forEach(d => d.rows.forEach(([, , q, pr, a]) => { if (a) ask++; else sum += q * pr; }));
       const t = Math.max(1, total());
@@ -364,7 +382,8 @@
   const OPTS = ['pick', 'golfcar', 'send', 'full'];
   function shareUrl() {
     const p = new URLSearchParams();
-    p.set('a', arrival()); p.set('n', S.nights); p.set('g', S.golfers); p.set('c', S.guests);
+    if (hasArr()) p.set('a', arrival());
+    p.set('n', S.nights); p.set('g', S.golfers); p.set('c', S.guests);
     p.set('s', S.stay || '-');
     if (!S.roomsAuto) p.set('r', S.rooms);
     p.set('ap', S.ap);
@@ -482,6 +501,13 @@
   }
   let lastSent = 0;
   function copyInquiry(e) {
+    // 도착일이 없으면 일정을 알 수 없으므로 먼저 고르게 함
+    if (!hasArr()) {
+      e.preventDefault();
+      $('reqwarn').textContent = '태국 도착일을 먼저 골라 주세요.';
+      $('reqwarn').hidden = false; $('arr').focus();
+      return;
+    }
     // 자동 전송을 켰으면 이름·연락처가 있어야 사장님이 답할 수 있으므로 먼저 확인
     if (D.inquiryUrl && (!$('nm').value.trim() || !$('ct').value.trim())) {
       e.preventDefault();
