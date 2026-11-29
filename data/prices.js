@@ -13,7 +13,7 @@ window.SUBAK = {
   presets: [
     { title: '3박 5일 실속 골프', desc: '원파티오 호텔 3박 · 부라파 · 방프라 · 헤르메스', nights: 3, golfers: 4, guests: 0,
       stay: '원파티오 Deluxe', golf: { 1: '부라파 18홀', 2: '방프라 18홀', 3: '헤르메스 18홀' } },
-    { title: '4박 6일 명문 코스', desc: '다빈치 풀빌라 4박 · 시암 워터사이드 · 플랜테이션 · 롤링힐스 · 올드', nights: 4, golfers: 8, guests: 0,
+    { title: '4박 6일 명문 코스', desc: '다빈치 풀빌라 4박 · 시암 워터사이드 · 플랜테이션 · 롤링힐스 · 올드', nights: 4, golfers: 4, guests: 0,
       stay: '다빈치 풀빌라 4베드', golf: { 1: '시암 워터사이드 18홀', 2: '시암 플랜테이션 18홀', 3: '시암 롤링힐스 18홀', 4: '시암 올드 18홀' } },
   ],
   carCapacity: { SUV: 3, VAN: 8 },
