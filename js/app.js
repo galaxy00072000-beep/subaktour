@@ -355,7 +355,7 @@
       build().days.forEach(d => d.rows.forEach(([, , q, pr, a]) => { if (a) ask++; else sum += q * pr; }));
       const t = Math.max(1, total());
       return `<button type="button" class="card preset" data-preset="${i}"><b>${esc(p.title)}</b><span>${esc(p.desc || '')}</span>`
-        + `<span class="pp">${p.nights}박 ${p.nights + 1}일 · ${t}명 · 1인 약 <strong>₩ ${fmt(Math.round(won(sum) / t))}</strong>${ask ? ' · 일부 요금 확인 필요' : ''}</span></button>`;
+        + `<span class="pp">${t}명 · 1인 약 <strong>₩ ${fmt(Math.round(won(sum) / t))}</strong>${ask ? ' · 일부 요금 확인 필요' : ''}</span></button>`;
     }).join('');
     Object.assign(S, saved);
   }
