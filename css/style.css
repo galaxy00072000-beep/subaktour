@@ -200,6 +200,15 @@ td.n small.w{display:block;font-size:12px;color:var(--quiet)}
 .shfoot tr.shper th,.shfoot tr.shper td{background:#cfe0f5;font-size:17px;font-weight:800}
 .shfoot tr.shsum td,.shfoot tr.shper td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:680px){.shtop{grid-template-columns:minmax(0,1fr)}.shinfo{font-size:13px}.shfoot th{width:auto}}
+/* 휴대폰 화면: 견적서 윗부분 4칸 표를 '항목 | 내용' 2칸으로 (인쇄는 그대로 4칸) */
+@media screen and (max-width:680px){
+  .shinfo,.shinfo tbody{display:block}
+  .shinfo tr{display:grid;grid-template-columns:104px minmax(0,1fr)}
+  .shinfo th,.shinfo td{display:flex;align-items:center;padding:9px 12px}
+  .shinfo th{justify-content:center}
+  .shinfo td{display:block;text-align:left;overflow-wrap:anywhere}
+  .shinfo td.blank{display:none}
+}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:#fff}
