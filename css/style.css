@@ -182,7 +182,7 @@ td.n small.w{display:block;font-size:12px;color:var(--quiet)}
 .shtable th{background:#ffe7a3;padding:8px 6px;border-bottom:2px solid #16201a;white-space:nowrap}
 .shtable td{padding:8px 6px;border-bottom:1px dotted #b9c2bb;text-align:center;vertical-align:middle;font-variant-numeric:tabular-nums}
 .shtable tr.first td{border-top:2px solid #16201a}
-.shtable tbody tr:first-child td{border-top:0}
+#shbody tr:first-child td{border-top:0}
 .shtable td.date{font-weight:600;white-space:nowrap;border-right:1px solid #16201a}
 .shtable td.date.sat{color:#2b63c6}
 .shtable td.date.sun{color:#d3263a}
@@ -208,6 +208,34 @@ td.n small.w{display:block;font-size:12px;color:var(--quiet)}
   .shinfo th{justify-content:center}
   .shinfo td{display:block;text-align:left;overflow-wrap:anywhere}
   .shinfo td.blank{display:none}
+  /* 날짜별 표 → 날짜마다 카드 1장. 줄마다: 구분 | 상품명 / 수량·단가 / 합계(바트·원) */
+  .shscroll{overflow:visible;border:0;border-radius:0;margin-top:16px}
+  .shtable{min-width:0;display:block}
+  .shtable thead{display:none}
+  .shtable tbody{display:block;border:1.5px solid #16201a;border-radius:12px;overflow:hidden;margin-bottom:12px;background:#fff}
+  .shtable tr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:10px;padding:10px 12px;border-top:1px dotted #b9c2bb}
+  .shtable tr.first{border-top:0;padding-top:0}
+  .shtable td,.shtable tr.first td{border:0;padding:0;text-align:left}
+  .shtable td:empty{display:none}
+  .shtable tr.first td.date{grid-column:1/-1;margin:0 -12px 10px;padding:9px 12px;background:#ffe7a3;border-bottom:1.5px solid #16201a;font-size:15px}
+  .shtable td.kind{grid-column:1;grid-row:span 3;align-self:start;padding-top:1px}
+  .shtable td.pname{grid-column:2/-1;margin-bottom:4px}
+  .shtable td.c{grid-column:2;font-size:13px;color:#5d6b61;text-align:left}
+  .shtable td.unit,.shtable td.sw{text-align:right}
+  .shtable td.sb{text-align:left}
+  .shtable td.c::before{content:'수량 '}
+  .shtable td.unit{grid-column:3;font-size:13px;color:#5d6b61}
+  .shtable td.unit::before{content:'단가 '}
+  .shtable td.sb{grid-column:2;font-size:13px;color:#5d6b61}
+  .shtable td.sb::before{content:'합계 '}
+  .shtable td.sw{grid-column:3;font-weight:700;font-size:15px;color:#16201a}
+  .shtable td.ask{grid-column:2/-1;text-align:left}
+  .shtable td.msg{grid-column:1/-1;text-align:center;padding:6px 0;color:#5d6b61}
+  .shtable td.msg::before{content:none}
+  .shfoot{margin-top:4px;border-top:2px solid #16201a}
+  .shfoot th{width:96px;word-break:keep-all;padding:10px 8px}
+  .shfoot tr.shsum th,.shfoot tr.shsum td,.shfoot tr.shper th,.shfoot tr.shper td{font-size:15px}
+  .shfoot tr.shsum th,.shfoot tr.shper th{font-size:14px}
 }
 @media print{
   @page{size:A4;margin:10mm}

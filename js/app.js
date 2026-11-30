@@ -304,7 +304,9 @@
   function renderSheet() {
     const { days } = build(), arr = arrival(), t = Math.max(1, total()), stay = findStay(S.stay), C = D.contact || {};
     let sum = 0, golfSum = 0, asks = 0, body = '';
+    const dayBodies = [];   // 날짜마다 따로 묶음 (휴대폰에서는 날짜별 카드로 보임)
     for (const day of days) {
+      body = '';
       const we = isWeekend(day.d), cls = dow(day.d) === 0 || D.dates.publicHoliday.includes(day.d) ? 'sun' : dow(day.d) === 6 ? 'sat' : '';
       day.rows.forEach(([k, n, q, p, ask], j) => {
         if (ask) asks++;
@@ -319,10 +321,18 @@
           + `<td class="pname"><b>${esc(n)}</b><small>${esc(sub)}</small></td>`
           + `<td class="c">${q}</td>`
           + (ask ? '<td class="ask" colspan="3">요금 확인 필요 (합계 제외)</td></tr>'
-                 : `<td class="n">฿ ${fmt(p)}</td><td class="n">฿ ${fmt(q * p)}</td><td class="n">₩ ${fmt(won(q * p))}</td></tr>`);
+                 : `<td class="n unit">฿ ${fmt(p)}</td><td class="n sb">฿ ${fmt(q * p)}</td><td class="n sw">₩ ${fmt(won(q * p))}</td></tr>`);
       });
+      if (body) dayBodies.push(body);
     }
-    $('shbody').innerHTML = !hasArr() ? `<tr><td colspan="8" class="c">${NEED}</td></tr>` : body || '<tr><td colspan="8" class="c">위에서 일정과 항목을 골라 주세요.</td></tr>';
+    const shb = $('shbody');
+    shb.parentNode.querySelectorAll('tbody.shday').forEach(el => el.remove());
+    if (!hasArr()) shb.innerHTML = `<tr><td colspan="8" class="c msg">${NEED}</td></tr>`;
+    else if (!dayBodies.length) shb.innerHTML = '<tr><td colspan="8" class="c msg">위에서 일정과 항목을 골라 주세요.</td></tr>';
+    else {
+      shb.innerHTML = dayBodies[0];
+      shb.parentNode.insertAdjacentHTML('beforeend', dayBodies.slice(1).map(b => `<tbody class="shday">${b}</tbody>`).join(''));
+    }
     const krw = won(sum);
     const info = [
       ['업체명', '수박투어', '고객명', `${esc($('nm').value.trim() || '고객')} 님`],
