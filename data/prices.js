@@ -1,8 +1,8 @@
 /* 수박투어 요금 데이터 */
 window.SUBAK = {
   updated: '2026-11-29',
-  rate: 41,
-  liveRate: true,
+  rate: 41.3,
+  liveRate: false,
   kakaoUrl: 'https://pf.kakao.com/_FglKb/chat',
   kakaoId: 'subak0720',
   inquiryUrl: 'https://script.google.com/macros/s/AKfycbwlNxzHIXkAC9golEaHZXsSQQuxkEL2gOZIxCZucyYrYjVD9-9FScETZSJ3Zakgtlz3/exec',

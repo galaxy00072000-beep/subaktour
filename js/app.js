@@ -557,7 +557,7 @@
   $('foot').innerHTML = `<b>수박투어</b> · 태국 파타야 골프 전문 여행사 · 사업자번호 ${C.bizNo || ''}<br>한국 ${C.korea || ''} · 태국 ${C.thailand || ''} · 카카오톡 ${D.kakaoId}`;
   /* ── 환율: 구글 시트 '환율' 탭의 '홈페이지 적용 환율'(Apps Script 주소?type=rate)을 받아 씀.
         연결이 안 되면 prices.js의 rate 그대로 (그래서 처음 화면은 항상 바로 계산됨) ── */
-  D.rateNote = '기본 환율';
+  D.rateNote = D.liveRate ? '기본 환율' : '고정 환율';
   function loadLiveRate() {
     if (!D.liveRate || !D.inquiryUrl || !window.fetch) return;
     const ctl = window.AbortController ? new AbortController() : null;
