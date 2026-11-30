@@ -82,6 +82,9 @@ window.SUBAK = {
           { from: '2026-12-01', to: '2027-02-28', price: 2400 },
           { from: '2027-03-01', to: '2027-03-31', price: 2200 } ] },
     ]},
+    { group: '프라우드 호텔', type: 'room', desc: '객실 단위', items: [
+      { name: '프라우드 호텔 기본 객실', label: '기본 객실', base: 1500 },
+    ]},
     { group: '샴발라 호텔', type: 'room', reference: true, desc: '조식 확인 필요', items: [
       { name: '샴발라 호텔 기본 객실', label: '기본 객실', base: 1600 },
     ]},
