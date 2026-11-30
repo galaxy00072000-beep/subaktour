@@ -85,8 +85,17 @@ window.SUBAK = {
     { group: '프라우드 호텔', type: 'room', desc: '조식 포함 · 객실 단위', items: [
       { name: '프라우드 호텔 디럭스룸', label: '디럭스룸', base: 1500 },
     ]},
-    { group: '샴발라 호텔', type: 'room', reference: true, desc: '조식 확인 필요', items: [
-      { name: '샴발라 호텔 기본 객실', label: '기본 객실', base: 1600 },
+    { group: '샴발라 호텔', type: 'room', desc: '조식 포함 · 객실 단위',
+      validFrom: '2025-10-01', validTo: '2027-09-30',
+      peakDates: [], holidayDates: [],
+      surcharge: 1000, surchargeDates: ['2026-11-27','2026-11-28',
+                                        '2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01',
+                                        '2027-02-03','2027-02-04','2027-02-05','2027-02-06','2027-02-07',
+                                        '2027-04-11','2027-04-12','2027-04-13','2027-04-14','2027-04-15'],
+      items: [
+      { name: '샴발라 Superior', label: 'Superior', base: 1800 },
+      { name: '샴발라 Deluxe',   label: 'Deluxe',   base: 2200 },
+      { name: '샴발라 Suite',    label: 'Suite',    base: 3700 },
     ]},
     { group: '그랜드 팔라조 호텔', type: 'room', reference: true, desc: '조식 확인 필요', items: [
       { name: '그랜드 팔라조 호텔 기본 객실', label: '기본 객실', base: 1800 },
