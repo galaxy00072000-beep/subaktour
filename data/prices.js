@@ -109,10 +109,10 @@ window.SUBAK = {
       { name: '아카라 Panorama Family Suite (Sea View)',  label: 'Panorama Family Suite 바다 전망 · 60㎡',  base: 8700, peak: 9700 },
     ]},
     { group: '다빈치 풀빌라', type: 'villa', desc: '단독 풀빌라 · 1채 단위', items: [
-      { name: '다빈치 풀빌라 3베드',   label: '3베드',   base: 10500, bedrooms: 3 },
-      { name: '다빈치 풀빌라 4베드',   label: '4베드',   base: 12500, bedrooms: 4 },
-      { name: '다빈치 풀빌라 4+1베드', label: '4+1베드', base: 14000, bedrooms: 5 },
-      { name: '다빈치 풀빌라 6베드',   label: '6베드',   base: 18500, bedrooms: 6 },
+      { name: '다빈치 풀빌라 3베드',   label: '3베드',   base: 9500,  bedrooms: 3 },
+      { name: '다빈치 풀빌라 4베드',   label: '4베드',   base: 11500, bedrooms: 4 },
+      { name: '다빈치 풀빌라 4+1베드', label: '4+1베드', base: 13000, bedrooms: 5 },
+      { name: '다빈치 풀빌라 6베드',   label: '6베드',   base: 18000, bedrooms: 6 },
     ]},
   ],
   golf: [
