@@ -159,6 +159,7 @@ window.SUBAK = {
       seasons: [ { from: '2027-04-01', to: '2027-10-31', weekday: 1300, weekend: 1400, nineWeekday: null, nineWeekend: null } ] },
   ],
   recommendedGolf: ['부라파 18홀', '헤르메스 18홀', '시암 워터사이드 18홀', '피닉스 18홀', '파타나 18홀', '람차방 18홀', '치찬 18홀'],
+  lastDayGolfNights: [4],
   cars: {
     VAN: { toPattaya: { '수완나품': 1700, '돈므앙': 2100 },
            toAirport: { '수완나품': 1700, '돈므앙': 2100 },
@@ -186,6 +187,6 @@ window.SUBAK = {
   example: {
     arrival: '2027-02-14', nights: 4, golfers: 4, guests: 0,
     stay: '다빈치 풀빌라 4베드', airport: '수완나품',
-    golf: { 1: '부라파 18홀', 2: '헤르메스 18홀', 3: '시암 워터사이드 18홀' },
+    golf: { 1: '부라파 18홀', 2: '헤르메스 18홀', 3: '시암 워터사이드 18홀', 4: '피닉스 18홀' },
   },
 };

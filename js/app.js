@@ -448,7 +448,10 @@
       const k = s.dataset.k, [lo, hi] = LIMITS[k];
       S[k] = Math.min(hi, Math.max(lo, S[k] + Number(s.dataset.d)));
       if (k === 'rooms') S.roomsAuto = false;
-      if (k === 'nights') for (let i = 1; i < S.nights; i++) if (!(i in S.golf)) S.golf[i] = D.recommendedGolf[(i - 1) % D.recommendedGolf.length];
+      if (k === 'nights') {
+        const last = (D.lastDayGolfNights || []).includes(S.nights) ? S.nights : S.nights - 1;
+        for (let i = 1; i <= last; i++) if (!(i in S.golf)) S.golf[i] = D.recommendedGolf[(i - 1) % D.recommendedGolf.length];
+      }
       render(); return;
     }
     const gp = e.target.closest('[data-group]');
