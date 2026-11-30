@@ -131,7 +131,7 @@ window.SUBAK = {
       seasons: [ { from: '2027-04-01', to: '2027-10-31', weekday: 2600, weekend: 3100, nineWeekday: 1550, nineWeekend: 1950, seasonNote: '화요일 스페셜 2,000바트 (상담)' } ] },
     { name: '부라파 18홀',              weekday: 3150, weekend: 3550, nineWeekday: 1650, nineWeekend: 1850, photo: 'images/golf/burapha.jpg',
       seasons: [ { from: '2027-04-01', to: '2027-10-31', weekday: 2550, weekend: 2850, nineWeekday: 1350, nineWeekend: 1500 } ] },
-    { name: '카오키여우 18홀',          weekday: 2350, weekend: 2750, nineWeekday: 1400, nineWeekend: 1600, to: '2027-03-31',
+    { name: '카오키여우 18홀',          weekday: 2350, weekend: 2750, nineWeekday: 1400, nineWeekend: 1600, to: '2027-03-31', photo: 'images/golf/khao-kheow.jpg',
       seasons: [ { from: '2027-04-01', to: '2027-10-31', weekday: 2250, weekend: 2850, nineWeekday: 1250, nineWeekend: 1500 } ] },
     { name: '파타야 CC 18홀',           weekday: 2900, weekend: 3100, nineWeekday: 1500, nineWeekend: 1600, to: '2027-03-31', photo: 'images/golf/pattaya-cc.jpg',
       seasons: [ { from: '2027-04-01', to: '2027-10-31', weekday: 2100, weekend: 2300, nineWeekday: 1100, nineWeekend: 1200 } ] },
