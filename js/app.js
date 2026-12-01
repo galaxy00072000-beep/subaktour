@@ -140,7 +140,7 @@
         ? ['차량', `전용 ${S.cls} : 파타야 골프장 왕복`, cars, car.golfRoundTrip]
         : ['차량', `전용 ${S.cls} : 파타야 12시간`, cars, car.day12h]);
       if (i === N && i > 0) {
-        if ((g || $('full').checked) && canFull) rows.push(['차량', `전용 ${S.cls} : 파타야 12시간 → 수완나폼 공항`, cars, car.day12hToSuvarnabhumi]);
+        if ((g || $('full').checked) && canFull) rows.push(['차량', `전용 ${S.cls} : 파타야 12시간 → 수완나품 공항`, cars, car.day12hToSuvarnabhumi]);
         else if ($('send').checked) rows.push(['차량', `전용 ${S.cls} : 파타야 → ${S.ap}`, cars, car.toAirport[S.ap]]);
       }
       if (g) { const we = isWeekend(d), h27 = is27(i, g); rows.push(['골프 · ' + (we ? '주말' : '주중'), golfName(g, h27), S.golfers, golfPrice(g, we, h27), golfAsk(g, d)]); }
@@ -231,7 +231,7 @@
       .filter(([k]) => k === '12h' || D.cars[S.cls].golfRoundTrip).map(([k, t]) => `<button type="button" data-gmode="${k}" aria-pressed="${S.gmode === k}">${t}</button>`).join('');
     $('gmode').hidden = !$('golfcar').checked;
     $('ap').innerHTML = ['수완나품', '돈므앙'].map(a => `<button type="button" data-ap="${a}" aria-pressed="${S.ap === a}">${a}</button>`).join('');
-    $('cls').innerHTML = Object.keys(D.cars).map(c => `<button type="button" class="card" data-cls="${c}" aria-pressed="${S.cls === c}"><b>${c} · 최대 ${D.carCapacity[c]}명</b><span>공항 ${fmt(D.cars[c].toPattaya[S.ap])}바트 · 골프 날 12시간 ${fmt(D.cars[c].day12h)}바트${D.cars[c].golfRoundTrip ? ` · 골프장 왕복 ${fmt(D.cars[c].golfRoundTrip)}바트` : ''}${D.cars[c].day12hToSuvarnabhumi ? ` · 마지막 날 12시간 → 수완나폼 공항 ${fmt(D.cars[c].day12hToSuvarnabhumi)}바트` : ''} (1대 기준)</span></button>`).join('');
+    $('cls').innerHTML = Object.keys(D.cars).map(c => `<button type="button" class="card" data-cls="${c}" aria-pressed="${S.cls === c}"><b>${c} · 최대 ${D.carCapacity[c]}명</b><span>공항 ${fmt(D.cars[c].toPattaya[S.ap])}바트 · 골프 날 12시간 ${fmt(D.cars[c].day12h)}바트${D.cars[c].golfRoundTrip ? ` · 골프장 왕복 ${fmt(D.cars[c].golfRoundTrip)}바트` : ''}${D.cars[c].day12hToSuvarnabhumi ? ` · 마지막 날 12시간 → 수완나품 공항 ${fmt(D.cars[c].day12hToSuvarnabhumi)}바트` : ''} (1대 기준)</span></button>`).join('');
   }
 
   /* ── 견적 화면 ── */
