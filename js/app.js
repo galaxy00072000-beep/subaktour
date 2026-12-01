@@ -305,7 +305,12 @@
     const { days } = build(), arr = arrival(), t = Math.max(1, total()), stay = findStay(S.stay), C = D.contact || {};
     let sum = 0, golfSum = 0, asks = 0, body = '';
     const dayBodies = [];   // 날짜마다 따로 묶음 (휴대폰에서는 날짜별 카드로 보임)
-    for (const day of days) {
+    const teeV = $('tee').value, teeTxt = teeV === '오전' || teeV === '오후' ? `티오프 ${teeV} 희망` : '티오프 시간 미정';
+    // '시간' 칸: 정확한 시각은 확정 때 정하므로 언제 쓰는 항목인지 적음
+    const timeOf = (kind, name, di) => kind === '숙소' ? (di === 0 ? '체크인' : '숙박')
+      : kind === '차량' ? (/→ 파타야$/.test(name) ? '항공 도착 후' : /12시간 →|→ (수완나품|돈므앙)/.test(name) ? (/12시간/.test(name) ? '골프 후 공항 이동' : '출국 시간 맞춰') : '골프 일정')
+      : teeTxt;
+    for (const [di, day] of days.entries()) {
       body = '';
       const we = isWeekend(day.d), cls = dow(day.d) === 0 || D.dates.publicHoliday.includes(day.d) ? 'sun' : dow(day.d) === 6 ? 'sat' : '';
       day.rows.forEach(([k, n, q, p, ask], j) => {
@@ -316,9 +321,10 @@
           : kind === '차량' ? '기사 + 유류비 + 통행료 포함'
           : `그린피 + 카트피 + 캐디피 포함 · ${tag || (we ? '주말' : '주중')}`;
         body += `<tr${j === 0 ? ' class="first"' : ''}>`
-          + (j === 0 ? `<td class="date ${cls}" rowspan="${day.rows.length}">${longDate(day.d)}</td>` : '')
-          + `<td></td><td class="kind ${kind === '숙소' ? 'k-stay' : kind === '차량' ? 'k-car' : 'k-golf'}">${kind}</td>`
-          + `<td class="pname"><b>${esc(n)}</b><small>${esc(sub)}</small></td>`
+          + (j === 0 ? `<td class="date ${cls}" rowspan="${day.rows.length}">${longDate(day.d)}</td>` : '');
+        const tm = timeOf(kind, n, di);
+        body += `<td class="tm">${tm}</td><td class="kind ${kind === '숙소' ? 'k-stay' : kind === '차량' ? 'k-car' : 'k-golf'}">${kind}</td>`
+          + `<td class="pname"><b>${esc(n)}</b><small>${esc(sub)}<span class="mtm"> · ${tm}</span></small></td>`
           + `<td class="c">${q}</td>`
           + (ask ? '<td class="ask" colspan="3">요금 확인 필요 (합계 제외)</td></tr>'
                  : `<td class="n unit">฿ ${fmt(p)}</td><td class="n sb">฿ ${fmt(q * p)}</td><td class="n sw">₩ ${fmt(won(q * p))}</td></tr>`);
@@ -339,7 +345,7 @@
       ['사업자번호', C.bizNo || '', '인원', `${t}명${S.guests ? ` (골프 ${S.golfers} · 동반 ${S.guests})` : ''}`],
       ['연락처', `한국 : ${C.korea || ''}<br>태국 : ${C.thailand || ''}<br>카카오톡 : ${D.kakaoId || ''}`, '여행 시작일', hasArr() ? `${arr}<br><span class="sm">여행 종료일</span> ${addDay(arr, S.nights)}` : '미정'],
       ['계좌번호', D.bank ? esc(D.bank) : '-', '견적일 · 환율', `${todayIso()} · ${D.rate}`],
-      ['', '', '청구요금', hasArr() ? `<b>₩ ${fmt(krw)}</b>` : '-'],
+      ['', '', '예상 금액', hasArr() ? `<b>₩ ${fmt(krw)}</b>` : '-'],
     ];
     $('shinfo').innerHTML = info.map(([a, b, c, d]) => `<tr>${a ? `<th>${a}</th><td>${b}</td>` : '<td colspan="2" class="blank"></td>'}<th class="r">${c}</th><td>${d}</td></tr>`).join('');
     $('shincl').textContent = D.included;
@@ -359,7 +365,34 @@
     }
   }
   $('printBtn').addEventListener('click', () => { renderSheet(); window.print(); });
-  document.addEventListener('input', e => { if (e.target.id === 'nm') renderSheet(); });
+  ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if (e.target.id === 'nm' || e.target.id === 'tee') renderSheet(); }));
+
+  /* 견적서 이미지 저장: html2canvas로 그림 파일을 만들어 휴대폰은 공유(카톡 등), 컴퓨터는 다운로드 */
+  const H2C = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+  const loadH2C = () => window.html2canvas ? Promise.resolve() : new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = H2C; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+  });
+  $('imgBtn').addEventListener('click', async () => {
+    const b = $('imgBtn'), label = b.textContent;
+    b.disabled = true; b.textContent = '이미지 만드는 중…';
+    try {
+      renderSheet();
+      await loadH2C();
+      const canvas = await window.html2canvas($('sheetDoc'), { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+      const name = `수박투어_견적서_${hasArr() ? arrival() : todayIso()}.png`;
+      const file = new File([blob], name, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+        try { await navigator.share({ files: [file], title: '수박투어 견적서' }); }
+        catch (err) { if (err.name !== 'AbortError') throw err; }
+      } else {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      }
+    } catch (err) {
+      alert('이미지를 만들지 못했어요. 화면 캡처나 "인쇄 · PDF 저장"을 이용해 주세요.');
+    } finally { b.disabled = false; b.textContent = label; }
+  });
 
   /* ── 추천 코스: prices.js의 presets. 카드에 현재 도착일 기준 1인 예상 금액을 보여 주고, 누르면 그대로 채움 ── */
   function presetState(p) {

@@ -192,6 +192,9 @@ td.n small.w{display:block;font-size:12px;color:var(--quiet)}
 .shtable td.pname small{color:#6b7570;font-size:12px}
 .shtable td.n{text-align:right;white-space:nowrap}
 .shtable td.c{text-align:center}
+.shtable td.tm{font-size:12px;color:#5d6b61;white-space:nowrap}
+.shtable .mtm{display:none}
+.sheetbtns{display:flex;gap:8px;flex-wrap:wrap}.sheetbtns .btn.line{margin-top:0}
 .shfoot{margin-top:-2px;border:2px solid #16201a;border-top:0}
 .shfoot th,.shfoot td{padding:10px;border-top:1px solid #c9d0ca;text-align:center}
 .shfoot th{width:22%;font-weight:600}
@@ -216,7 +219,8 @@ td.n small.w{display:block;font-size:12px;color:var(--quiet)}
   .shtable tr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:10px;padding:10px 12px;border-top:1px dotted #b9c2bb}
   .shtable tr.first{border-top:0;padding-top:0}
   .shtable td,.shtable tr.first td{border:0;padding:0;text-align:left}
-  .shtable td:empty{display:none}
+  .shtable td:empty,.shtable td.tm{display:none}
+  .shtable .mtm{display:inline;white-space:nowrap}
   .shtable tr.first td.date{grid-column:1/-1;margin:0 -12px 10px;padding:9px 12px;background:#ffe7a3;border-bottom:1.5px solid #16201a;font-size:15px}
   .shtable td.kind{grid-column:1;grid-row:span 3;align-self:start;padding-top:1px}
   .shtable td.pname{grid-column:2/-1;margin-bottom:4px}

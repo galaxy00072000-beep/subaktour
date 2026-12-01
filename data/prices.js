@@ -1,7 +1,7 @@
 /* 수박투어 요금 데이터 */
 window.SUBAK = {
   updated: '2026-11-29',
-  rate: 41.3,
+  rate: 41.1,
   liveRate: false,
   kakaoUrl: 'https://pf.kakao.com/_FglKb/chat',
   kakaoId: 'subak0720',
@@ -193,7 +193,7 @@ window.SUBAK = {
     publicHoliday: ['2026-12-05','2026-12-10','2026-12-31','2027-01-01'],
   },
   included: '그린피·캐디피·카트피 / 숙소 / 전용 차량 (기사·유류비·통행료) / 여행자 보험 (1억 원 보장)',
-  excluded: '항공권 / 캐디팁 1인 400바트 (시암·치찬 500) / 중식·석식',
+  excluded: '항공권 / 캐디팁 1라운드 기본 400바트 (시암·치찬 500바트) / 중식·석식',
   example: {
     arrival: '2027-02-14', nights: 4, golfers: 4, guests: 0,
     stay: '다빈치 풀빌라 4베드', airport: '수완나품',
