@@ -364,7 +364,9 @@
       $('shp2krw').textContent = `₩ ${fmt(per.cK)}`;
     }
   }
-  $('printBtn').addEventListener('click', () => { renderSheet(); window.print(); });
+  /* 구글 애널리틱스(GA4)에 손님이 누른 버튼 기록 (index.html에 GA4 코드가 없으면 아무 일도 안 함) */
+  const track = (name, params) => { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (err) { /* 통계 실패는 무시 */ } };
+  $('printBtn').addEventListener('click', () => { track('print_quote'); renderSheet(); window.print(); });
   ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if (e.target.id === 'nm' || e.target.id === 'tee') renderSheet(); }));
 
   /* 견적서 이미지 저장: html2canvas로 그림 파일을 만들어 휴대폰은 공유(카톡 등), 컴퓨터는 다운로드 */
@@ -373,6 +375,7 @@
     const s = document.createElement('script'); s.src = H2C; s.onload = ok; s.onerror = no; document.head.appendChild(s);
   });
   $('imgBtn').addEventListener('click', async () => {
+    track('save_quote_image');
     const b = $('imgBtn'), label = b.textContent;
     b.disabled = true; b.textContent = '이미지 만드는 중…';
     try {
@@ -441,6 +444,7 @@
   function loadFromHash() {
     const m = location.hash.match(/^#q=(.+)$/);
     if (!m) return;
+    track('open_quote_link');
     try {
       const p = new URLSearchParams(decodeURIComponent(m[1]));
       const num = (k, [lo, hi], d) => p.has(k) && Number.isFinite(Number(p.get(k))) ? Math.min(hi, Math.max(lo, Number(p.get(k)))) : d;
@@ -466,6 +470,7 @@
     } catch (err) { /* 주소가 깨졌으면 기본 예시로 */ }
   }
   $('shareBtn').addEventListener('click', () => {
+    track('share', { method: 'quote_link' });
     const u = shareUrl();
     try { navigator.clipboard.writeText(u).catch(() => fallbackCopy(u)); } catch (err) { fallbackCopy(u); }
     try { history.replaceState(null, '', u); } catch (err) { /* 일부 환경에서는 주소 표시만 못 바꿈 */ }
@@ -562,6 +567,7 @@
       return;
     }
     $('reqwarn').hidden = true;
+    track('generate_lead', { nights: S.nights, stay: S.stay });
     const txt = inquiryText(), now = Date.now();
     $('sentmsg').textContent = '';
     // 스팸 방지: 숨은 칸(hp)이 채워졌으면 로봇으로 보고 보내지 않음, 60초 안에 다시 누르면 중복 전송 안 함
