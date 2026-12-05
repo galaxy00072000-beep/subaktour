@@ -1,0 +1,92 @@
+/* 골프장 이동 시간 지도 (map.html) — 색·글꼴은 style.css 변수 사용 */
+:root { --near: #1d8a45; --mid: #e08a00; --far: #e3344a; }
+.mapwrap { max-width: 1100px; margin: 0 auto; padding: 24px max(4vw, 14px) 60px; }
+.maphead .kicker { color: var(--flesh); font-weight: 600; margin: 0 0 6px; }
+.maphead h1 { font: 800 clamp(26px, 4.6vw, 40px)/1.25 "Gothic A1", sans-serif; margin: 0 0 10px; color: var(--ink); }
+.maphead .lede { color: var(--quiet); margin: 0 0 18px; }
+
+.mapbox { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--rule); }
+#map { height: min(72vh, 680px); min-height: 440px; background: #e9efe9; }
+#map .leaflet-tile-pane { filter: saturate(.55) brightness(1.04); }
+.shot-title { display: none; }
+
+/* 점 색 */
+.leaflet-interactive.dot.near { fill: var(--near); }
+.leaflet-interactive.dot.mid { fill: var(--mid); }
+.leaflet-interactive.dot.far { fill: var(--far); }
+.star { color: #fff; background: var(--rind); border-radius: 50%; font-size: 18px; line-height: 30px; text-align: center; box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,.35); }
+
+/* 이름표 */
+.leaflet-tooltip.t-near, .leaflet-tooltip.t-mid, .leaflet-tooltip.t-far, .leaflet-tooltip.t-center {
+  font: 500 13px/1.25 "IBM Plex Sans KR", sans-serif; padding: 3px 7px; border-radius: 7px; border: 0;
+  color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); white-space: nowrap; cursor: pointer;
+}
+.leaflet-tooltip.t-near { background: var(--near); }
+.leaflet-tooltip.t-mid { background: var(--mid); }
+.leaflet-tooltip.t-far { background: var(--far); }
+.leaflet-tooltip.t-center { background: var(--rind); font-weight: 600; font-size: 14px; }
+.leaflet-tooltip b { font-weight: 700; }
+.leaflet-tooltip .ya { font-style: normal; }
+.leaflet-tooltip-left.t-near::before { border-left-color: var(--near); }
+.leaflet-tooltip-left.t-mid::before { border-left-color: var(--mid); }
+.leaflet-tooltip-left.t-far::before { border-left-color: var(--far); }
+.leaflet-tooltip-left.t-center::before { border-left-color: var(--rind); }
+.leaflet-tooltip-right.t-near::before { border-right-color: var(--near); }
+.leaflet-tooltip-right.t-mid::before { border-right-color: var(--mid); }
+.leaflet-tooltip-right.t-far::before { border-right-color: var(--far); }
+.leaflet-tooltip-top.t-near::before { border-top-color: var(--near); }
+.leaflet-tooltip-top.t-mid::before { border-top-color: var(--mid); }
+.leaflet-tooltip-top.t-far::before { border-top-color: var(--far); }
+.leaflet-tooltip-bottom.t-near::before { border-bottom-color: var(--near); }
+.leaflet-tooltip-bottom.t-mid::before { border-bottom-color: var(--mid); }
+.leaflet-tooltip-bottom.t-far::before { border-bottom-color: var(--far); }
+
+/* 팝업 */
+.gpop .leaflet-popup-content { margin: 10px 12px; font: 14px/1.45 "IBM Plex Sans KR", sans-serif; display: flex; flex-direction: column; gap: 2px; }
+.gpop img { width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
+.gpop b { font-size: 16px; }
+.gpop .cs { color: #5d6b61; font-size: 13px; }
+.gpop .tm { font-weight: 700; }
+.gpop .tm.near { color: var(--near); } .gpop .tm.mid { color: #b86f00; } .gpop .tm.far { color: var(--far); }
+
+/* 범례·안내 */
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; margin: 14px 0 4px; color: var(--ink); font-size: 15px; }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.d { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.d.near { background: var(--near); } .d.mid { background: var(--mid); } .d.far { background: var(--far); }
+.mapnote { color: var(--quiet); font-size: 14px; margin: 4px 0 26px; }
+
+/* 목록 */
+.listsec h2 { font: 700 21px "Gothic A1", sans-serif; color: var(--ink); margin: 0 0 10px; }
+.ptlist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.ptlist li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 10px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; cursor: pointer; color: var(--ink); }
+.ptlist li:hover, .ptlist li:focus { border-color: var(--rind2); outline: none; }
+.ptlist .tm { font-weight: 700; }
+.ptlist .near .tm { color: var(--near); } .ptlist .mid .tm { color: var(--mid); } .ptlist .far .tm { color: var(--flesh); }
+.ptlist .dir { grid-column: 2 / 4; color: var(--quiet); font-size: 13px; }
+
+.mapcta { margin-top: 30px; padding: 22px; border-radius: 16px; background: var(--mint); color: var(--ink); }
+.mapcta p { margin: 0 0 14px; }
+.mapcta .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.kakao { background: #fee500; color: #191919; }
+
+@media (max-width: 560px) {
+  .leaflet-tooltip.t-near, .leaflet-tooltip.t-mid, .leaflet-tooltip.t-far { font-size: 11px; padding: 2px 5px; }
+  .leaflet-tooltip.t-center { font-size: 12px; }
+  .leaflet-tooltip .ya { display: none; }
+  #map { min-height: 520px; }
+}
+
+/* 캡처 모드 (?shot=1) */
+body.shot .nav, body.shot .maphead, body.shot .listsec, body.shot .mapcta, body.shot .mapnote { display: none; }
+body.shot .mapwrap { max-width: none; padding: 0; }
+body.shot .mapbox { border: 0; border-radius: 0; }
+body.shot #map { height: 100vh; min-height: 0; }
+body.shot .leaflet-control-zoom { display: none; }
+body.shot .leaflet-tooltip.t-near, body.shot .leaflet-tooltip.t-mid, body.shot .leaflet-tooltip.t-far { font-size: 19px; padding: 5px 10px; }
+body.shot .leaflet-tooltip.t-center { font-size: 21px; padding: 6px 12px; }
+body.shot .shot-title { display: flex; align-items: center; gap: 12px; position: absolute; top: 24px; left: 24px; z-index: 500; background: rgba(255,255,255,.95); padding: 12px 18px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.2); color: #16201a; }
+body.shot .shot-title b { display: block; font: 800 28px "Gothic A1", sans-serif; }
+body.shot .shot-title span { font-size: 17px; color: #5d6b61; }
+body.shot .legend { position: absolute; bottom: 26px; left: 24px; z-index: 500; margin: 0; background: rgba(255,255,255,.95); padding: 12px 18px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.2); font-size: 18px; color: #16201a; flex-direction: column; }
+body.shot .legend .d { width: 15px; height: 15px; }

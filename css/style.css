@@ -257,3 +257,8 @@ td.n small.w{display:block;font-size:12px;color:var(--quiet)}
 .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--rind);color:#fff;padding:10px max(5vw,16px);justify-content:space-between;align-items:center;gap:10px}
 .bar b{font:800 22px "Gothic A1",sans-serif;white-space:nowrap}.bar a{color:#fff;font-weight:600;white-space:nowrap}}
 @media(max-width:600px){.navbtn{margin-left:auto}.hero::after{background:linear-gradient(180deg,rgba(20,10,16,.55),rgba(20,10,16,.75))}.day{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}.hero{min-height:auto}.brand span{display:none}.courses{grid-template-columns:repeat(2,minmax(0,1fr))}.course svg,.course img{height:72px}}
+
+/* 골프장 지도 버튼 (STEP 3) */
+.maplink{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:16px 0 0;padding:12px 16px;border:1px solid var(--rind2);border-radius:12px;background:var(--mint);color:var(--rind2);font-weight:600;text-decoration:none}
+.maplink span{font-weight:500;font-size:14px;color:var(--quiet)}
+.maplink:hover{background:color-mix(in srgb,var(--mint) 70%,var(--rind2) 12%)}

@@ -469,6 +469,7 @@
       OPTS.forEach((id, j) => { if (o[j] === '0' || o[j] === '1') $(id).checked = o[j] === '1'; });
     } catch (err) { /* 주소가 깨졌으면 기본 예시로 */ }
   }
+  $('mapBtn').addEventListener('click', () => track('open_golf_map'));
   $('shareBtn').addEventListener('click', () => {
     track('share', { method: 'quote_link' });
     const u = shareUrl();
