@@ -32,25 +32,70 @@
   // 휴대폰처럼 좁은 화면: 이름표 자리를 몇 군데 바꿔 겹치지 않게
   var narrow = map.getSize().x < 560;
   var smallSide = { '카오키여우': 'top' };
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  // 글자 없는 깔끔한 바탕 지도 (Esri 밝은 회색) — 지명은 아래 areas 로 한국어만 몇 곳 얹음
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16,
+    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
   }).addTo(map);
+  // 바탕 지도 두 색 입히기: Esri 회색 바다(밝기 .816)는 푸른색, 땅(.937)은 따뜻한 흰색, 도로(1)는 흰색
+  (function () {
+    var stops = [[0, [61, 90, 102]], [0.816, [176, 210, 222]], [0.9, [236, 238, 232]], [0.937, [247, 245, 239]], [1, [255, 255, 255]]];
+    var at = function (l, ch) {
+      for (var i = 1; i < stops.length; i++) if (l <= stops[i][0]) {
+        var a = stops[i - 1], b = stops[i], t = (l - a[0]) / (b[0] - a[0]);
+        return ((a[1][ch] + (b[1][ch] - a[1][ch]) * t) / 255).toFixed(3);
+      }
+      return '1';
+    };
+    var tbl = function (ch) { var v = []; for (var i = 0; i <= 200; i++) v.push(at(i / 200, ch)); return v.join(' '); };
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+    svg.style.position = 'absolute';
+    svg.innerHTML = '<filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>' +
+      '<feFuncA type="discrete" tableValues="0 1"/><feFuncR type="table" tableValues="' + tbl(0) + '"/><feFuncG type="table" tableValues="' + tbl(1) + '"/><feFuncB type="table" tableValues="' + tbl(2) + '"/>' +
+      '</feComponentTransfer></filter>';
+    document.body.appendChild(svg);
+  })();
+  var areas = [
+    { name: '타이만', lat: 12.93, lng: 100.74, cls: 'sea' },
+    { name: '시라차', lat: 13.165, lng: 100.915 },
+    { name: '사타힙', lat: 12.66, lng: 100.905 },
+    { name: '우타파오 공항', lat: 12.68, lng: 101.005 }
+  ];
+  areas.forEach(function (a) {
+    L.marker([a.lat, a.lng], { icon: L.divIcon({ className: 'area ' + (a.cls || ''), html: '<span>' + a.name + '</span>', iconSize: [0, 0] }), interactive: false, keyboard: false }).addTo(map);
+  });
 
-  // ★ 파타야 시내
+  // 파타야 시내 (수박 로고)
   var c = D.center;
-  L.marker([c.lat, c.lng], {
-    icon: L.divIcon({ className: 'star', html: '★', iconSize: [30, 30], iconAnchor: [15, 15] }), zIndexOffset: 1000, keyboard: false
-  }).addTo(map).bindTooltip(c.name, { permanent: true, direction: narrow ? 'top' : 'left', offset: narrow ? [0, -12] : [-12, 0], className: 't-center' });
+  var hubMarker = L.marker([c.lat, c.lng], {
+    icon: L.divIcon({ className: 'hub', html: '<img src="images/logo.png" alt="">', iconSize: shot ? [58, 58] : narrow ? [34, 34] : [44, 44] }), zIndexOffset: 1000, keyboard: false
+  }).addTo(map);
+  // 휴대폰에선 이름표가 람차방과 겹쳐서 '파타야 시내' 글자는 컴퓨터·그림에서만
+  if (!narrow) hubMarker.bindTooltip(c.name, { permanent: true, direction: 'left', offset: [shot ? -33 : -26, 0], className: 't-center' });
 
-  var offs = { left: [-9, 0], right: [9, 0], top: [0, -9], bottom: [0, 9] };
+  // 시내 → 골프장 곡선 (거리가 아니라 방향만 보여 주는 장식선)
+  var arc = function (b) {
+    var ax = c.lng, ay = c.lat, bx = b.lng, by = b.lat, dx = bx - ax, dy = by - ay;
+    var mx = (ax + bx) / 2 - dy * 0.18, my = (ay + by) / 2 + dx * 0.18, pts = [];
+    for (var i = 0; i <= 24; i++) {
+      var t = i / 24, u = 1 - t;
+      pts.push([u * u * ay + 2 * u * t * my + t * t * by, u * u * ax + 2 * u * t * mx + t * t * bx]);
+    }
+    return pts;
+  };
+
+  var offs = { left: [-11, 0], right: [11, 0], top: [0, -11], bottom: [0, 11] };
   var markers = {};
   var bounds = [[c.lat, c.lng]];
   D.points.forEach(function (p) {
     var t = tier(p.max);
-    var m = L.circleMarker([p.lat, p.lng], { radius: 8, weight: 2, color: '#fff', fillOpacity: 1, className: 'dot ' + t }).addTo(map);
+    L.polyline(arc(p), { weight: 2, opacity: 1, className: 'arc ' + t, interactive: false }).addTo(map);
+    var m = L.circleMarker([p.lat, p.lng], { radius: 7, weight: 3, color: '#fff', fillOpacity: 1, className: 'dot ' + t }).addTo(map);
     var side = (narrow && smallSide[p.name]) || p.side || 'right';
-    // 휴대폰에선 '약 '을 숨겨 이름표를 짧게 (css .ya)
-    m.bindTooltip('<b>' + esc(p.name) + '</b> ' + esc(p.time).replace(/^약 /, '<i class="ya">약 </i>'), { permanent: true, direction: side, offset: offs[side], className: 't-' + t, interactive: true });
+    // 이름표: 흰 바탕에 골프장 이름 + 색깔 시간 칸 ('약'은 빼고 짧게, 팝업엔 그대로)
+    m.bindTooltip('<span class="nm">' + esc(p.name) + '</span><span class="tm">' + esc(p.time.replace(/^약 /, '')) + '</span>', { permanent: true, direction: side, offset: offs[side], className: 'tag t-' + t, interactive: true });
     var pop = (p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + ' 골프장" width="240" height="150" loading="lazy">' : '') +
       '<b>' + esc(p.name) + '</b>' +
       (p.courses.length > 1 ? '<span class="cs">' + esc(p.courses.join(' · ')) + '</span>' : '') +
