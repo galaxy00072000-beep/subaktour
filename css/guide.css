@@ -1,0 +1,23 @@
+/* 골프장 안내·자주 묻는 질문 페이지 (golf-guide.html) — style.css 위에 덧붙임 */
+.ghero{border-top:0;background:var(--mint)}
+.ghero h1{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:4px 0 12px;text-wrap:balance}
+.ghero .lede2{color:var(--ink);font-size:17px}
+.gtable{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background:var(--bg);padding:6px 16px}
+.gtable th{text-align:left;font-size:13px;color:var(--quiet);font-weight:600;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+.gtable td{padding:9px 12px 9px 0}
+.gtable td:last-child,.gtable th:last-child{white-space:nowrap;text-align:right;padding-right:0}
+.gtable tr:last-child td{border-bottom:0}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.gcard{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;background:var(--paper)}
+.gcard h3{margin:0 0 6px;font-size:19px}
+.gcard p{margin:0 0 8px}
+.gcard ul{margin:0;padding-left:20px;font-size:15px;color:var(--quiet)}
+.gcard li{margin:4px 0}
+.gcard li b{color:var(--ink)}
+.faq{display:grid;gap:10px;max-width:52em}
+.faq details{border:1px solid var(--rule);border-radius:12px;background:var(--bg);padding:0 18px}
+.faq summary{cursor:pointer;font-weight:600;padding:14px 0;font-size:17px}
+.faq details p{margin:0 0 16px;color:var(--quiet)}
+.gcta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.gcta .btn.line{margin-top:0}
+.foot a{color:var(--rind2)}

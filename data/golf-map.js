@@ -15,7 +15,7 @@ window.SUBAK_MAP = {
     { name: '시암 CC (4코스)', courses: ['시암 올드', '시암 플랜테이션', '시암 롤링힐스', '시암 워터사이드'], lat: 12.9108, lng: 100.9850, dir: '동쪽 · 마프라찬 호수', side: 'bottom', time: '30분 이내', max: 30, photo: 'images/golf/siam-old.jpg', source: '공식 블로그' },
     { name: '람차방', courses: ['람차방'], lat: 13.0309, lng: 101.0399, dir: '북쪽 · 파타야~시라차 사이', side: 'left', time: '약 40분', max: 40, photo: 'images/golf/laem-chabang.jpg', source: '사장님' },
     { name: '부라파', courses: ['부라파'], lat: 13.0441, lng: 101.0418, dir: '북쪽 · 시라차', side: 'right', time: '약 40분', max: 40, photo: 'images/golf/burapha.jpg', source: '사장님' },
-    { name: '피닉스', courses: ['피닉스'], lat: 12.8192, lng: 100.9520, dir: '남동쪽 · 좀티엔 지나서', side: 'left', time: '약 35분', max: 35, photo: 'images/golf/phoenix.jpg', source: '사장님' },
+    { name: '피닉스', courses: ['피닉스'], lat: 12.8192, lng: 100.9520, dir: '남동쪽 · 좀티엔 지나서', side: 'left', time: '약 30분', max: 30, photo: 'images/golf/phoenix.jpg', source: '사장님 (12-08 30분 확정)' },
     { name: '뿌딸루앙', courses: ['뿌딸루앙'], lat: 12.7068, lng: 100.9496, dir: '남쪽 · 사타힙 (해군 골프장)', side: 'left', time: '약 40분', max: 40, photo: 'images/golf/phutaluang.jpg', source: '사장님' },
     { name: '치찬', courses: ['치찬'], lat: 12.7741, lng: 100.9620, dir: '남동쪽 · 카오치짠 부처 절벽 옆', side: 'right', time: '약 40분', max: 40, photo: 'images/golf/chee-chan.jpg', source: '사장님' },
     { name: '헤르메스', courses: ['헤르메스'], lat: 12.9353, lng: 101.0507, dir: '동쪽 · 파타야 CC 근처', side: 'top', time: '약 30분', max: 30, photo: 'images/golf/hermes.jpg', source: '사장님' },
