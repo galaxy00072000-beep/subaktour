@@ -602,8 +602,8 @@
 
   /* ── 고정 문구 ── */
   const C = D.contact || {};
-  $('st-golf').textContent = `${D.golf.length}곳`;
-  $('st-stay').textContent = `${STAYS.length}곳`;
+  if ($('st-golf')) $('st-golf').textContent = `${D.golf.length}곳`;   // 홈 화면에만 있음
+  if ($('st-stay')) $('st-stay').textContent = `${STAYS.length}곳`;
   $('li-excl').textContent = `불포함: ${D.excluded}`;
   if (D.kakaoUrl) { $('kakaoBtn').href = D.kakaoUrl; $('kakaolink').href = D.kakaoUrl; }
   $('contact').innerHTML = `카카오톡 채널 <a href="${D.kakaoUrl}" target="_blank" rel="noopener"><b>수박투어</b></a> · 카카오톡 ID <b>${D.kakaoId}</b> · 한국 <b>${C.korea || ''}</b> · 태국 <b>${C.thailand || ''}</b>`;

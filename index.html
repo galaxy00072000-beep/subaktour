@@ -2,15 +2,19 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 예전 견적 링크(블로그 등 #q=, #calc …)는 견적 페이지로 */
+(function(){var h=location.hash;if(/^#(q=|calc|step-|sheet|included|inquiry)/.test(h))location.replace("quote.html"+h);})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>수박투어 골프 견적 계산기</title>
-<meta name="description" content="파타야 골프여행 견적 계산기. 일정·인원·숙소·골프장·차량을 고르면 그린피·캐디피·카트피, 숙소, 전용 차량까지 더한 총액과 1인 금액을 바로 보여 드립니다.">
+<title>수박투어 · 파타야 골프여행</title>
+<meta name="description" content="태국 파타야 현지 골프 전문 여행사 수박투어. 직접 쳐 본 골프장으로 티오프 예약, 풀빌라·호텔, 공항 픽업과 골프 날 전용 차량까지 맞춥니다. 견적 계산기로 총액과 1인 금액을 바로 볼 수 있습니다.">
 <meta name="theme-color" content="#1d6b36">
 <!-- 카카오톡·SNS 링크 미리보기. 사이트 주소가 생기면 og:image와 og:url을 https://로 시작하는 전체 주소로 바꾸세요 -->
 <meta property="og:url" content="https://galaxy00072000-beep.github.io/subaktour/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="수박투어">
-<meta property="og:title" content="수박투어 · 파타야 골프 견적 계산기">
+<meta property="og:title" content="수박투어 · 파타야 골프여행">
 <meta property="og:description" content="고르기만 하면 총액이 바로 나옵니다. 그린피·캐디피·카트피, 숙소, 전용 차량 포함 1인 금액까지.">
 <meta property="og:image" content="https://galaxy00072000-beep.github.io/subaktour/images/subaktour-golf-banner-1200x630.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
 <!-- 구글 애널리틱스(GA4) 방문자 통계 — 사장님 계정 '수박투어 견적 계산기' (2026-12-04) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZXDE83CB7"></script>
 <script>
@@ -48,159 +53,117 @@
 </script>
 </head>
 <body>
-<nav class="nav"><div class="in">
-  <a class="brand" href="#top"><img src="images/logo.png" width="46" height="46" alt="수박투어 로고">수박투어 <span>파타야 골프</span></a>
-  <div class="links"><a href="#step-stay">숙소</a><a href="#step-golf">골프장</a><a href="#step-car">차량</a><a href="#sheet">견적서</a><a href="#included">포함 사항</a><a href="golf-guide.html">골프장 안내·FAQ</a></div>
-  <a class="navbtn" href="#calc">견적 계산</a>
+<nav class="v2nav"><div class="v2nav-in">
+  <a class="v2brand" href="#top"><img src="images/logo.png" width="36" height="36" alt="">수박투어</a>
+  <div class="v2links"><a href="#golf">골프장</a><a href="#stay">숙소</a><a href="#guide">이용 안내</a><a href="quote.html">견적</a><a href="reviews.html">이용후기</a><a href="contact.html">문의하기</a><a href="https://blog.naver.com/subaktour" target="_blank" rel="noopener">블로그</a></div>
+  <a class="v2book" href="quote.html">견적 계산하기</a>
 </div></nav>
 
-<header class="hero" id="top">
-  <img class="scene" src="images/hero.jpg" alt="치찬 골프 리조트 페어웨이와 금불상 산">
-  <span class="credit">치찬 골프 리조트 · 수박투어 촬영</span>
-  <div class="hin">
-    <p class="kicker">태국 파타야 골프 전문 여행사</p>
-    <h1>파타야 골프여행,<br>고르기만 하면<br>총액이 바로 나옵니다</h1>
-    <p class="lede">일정·인원·숙소·골프장·차량을 고르면 그린피·캐디피·카트피, 숙소, 전용 차량까지 모두 더한 총액과 1인 금액을 바로 계산해 드립니다. 숨은 추가 요금은 없습니다.</p>
-    <div class="cta"><a class="btn" href="#calc">견적 계산하기</a><a class="btn ghost" href="#step-golf">골프장 목록 보기</a></div>
-    <div class="stats"><div><b id="st-golf"></b><span>파타야·촌부리 골프장</span></div><div><b id="st-stay"></b><span>숙소</span></div><div><b>1분</b><span>총액 자동 계산</span></div></div>
+<header class="v2hero" id="top" aria-label="수박투어 소개">
+  <div class="v2slides" id="v2slides">
+    <figure class="on"><img src="images/hero.jpg" alt="치찬 골프 리조트 페어웨이와 금불상 산"></figure>
+    <figure><img src="images/home/hero-amata.jpg" alt="아마타 스프링 호수 가운데 섬 그린"></figure>
+    <figure><img src="images/home/hero-waterside.jpg" alt="시암CC 워터사이드 줄무늬 페어웨이와 호수"></figure>
+    <figure><img src="images/home/hero-davinci.jpg" alt="다빈치 풀빌라 수영장"></figure>
   </div>
+  <div class="v2hero-in">
+    <h1>수박투어</h1>
+    <p>파타야에 살며 직접 쳐 본 골프장으로<br>티오프부터 숙소, 차량까지 한 번에 맞춥니다.</p>
+    <ul class="v2chips"><li>파타야 골프</li><li>티오프 예약</li><li>풀빌라·호텔</li><li>공항 픽업</li><li>골프 날 전용 차량</li></ul>
+  </div>
+  <div class="v2dots" id="v2dots" role="group" aria-label="사진 넘기기"></div>
+  <span class="v2stat">골프장 <b id="st-golf"></b> · 숙소 <b id="st-stay"></b></span>
 </header>
 
-<main class="wrap" id="calc">
-<section>
-  <div class="panel" id="presets-panel"><p class="stepno">추천 코스</p><h2>추천 코스로 빠르게 시작하기</h2>
-    <div class="cards presets" id="presets"></div>
-    <p class="note">누르면 아래 STEP 1~4가 그대로 채워집니다. 태국 도착일을 고르시면 그 날짜 요금으로 1인 금액이 계산됩니다.</p>
-  </div>
-
-  <div class="panel" id="step-date"><p class="stepno">STEP 1</p><h2>일정과 인원</h2>
-    <div class="row">
-      <div><label for="arr">태국 도착일</label><input type="date" id="arr" min="2026-11-01"></div>
-      <div><label>숙박</label><div class="step"><button type="button" data-k="nights" data-d="-1" aria-label="숙박 줄이기">−</button><output id="o-nights"></output><button type="button" data-k="nights" data-d="1" aria-label="숙박 늘리기">+</button></div></div>
-      <div><label>골프 인원</label><div class="step"><button type="button" data-k="golfers" data-d="-1" aria-label="골프 인원 줄이기">−</button><output id="o-golfers"></output><button type="button" data-k="golfers" data-d="1" aria-label="골프 인원 늘리기">+</button></div></div>
-      <div><label>비골프 동반</label><div class="step"><button type="button" data-k="guests" data-d="-1" aria-label="동반 인원 줄이기">−</button><output id="o-guests"></output><button type="button" data-k="guests" data-d="1" aria-label="동반 인원 늘리기">+</button></div></div>
+<section class="v2intro" aria-labelledby="v2intro-t">
+  <div class="v2w v2intro-grid">
+    <figure class="v2ph v2ph-a"><img src="images/home/hero-amata.jpg" alt="아마타 스프링 섬 그린과 티잉 구역" loading="lazy"><figcaption>아마타 스프링 섬 그린</figcaption></figure>
+    <figure class="v2ph v2ph-b"><img src="images/golf/siam-rolling-hills.jpg" alt="시암CC 롤링힐스 언덕 페어웨이" loading="lazy"><figcaption>시암CC 롤링힐스</figcaption></figure>
+    <div class="v2intro-txt">
+      <h2 id="v2intro-t">파타야에서 직접 경험하고 안내해드립니다</h2>
+      <p>골프장마다 그린 빠르기, 벙커, 이동 시간이 다릅니다. 저희가 돌아본 기록을 바탕으로 일행 실력과 일정에 맞는 곳을 골라 드립니다.</p>
     </div>
-    <p class="note" id="period"></p>
-    <p class="warn" id="joinwarn" hidden></p>
-  </div>
-
-  <div class="panel" id="step-stay"><p class="stepno">STEP 2</p><h2>숙소</h2>
-    <div class="cards" id="stays"></div>
-    <div id="subs" class="subs"></div>
-    <div class="row" id="roomrow" style="margin-top:12px"><div><label>객실 수</label><div class="step"><button type="button" data-k="rooms" data-d="-1" aria-label="객실 줄이기">−</button><output id="o-rooms"></output><button type="button" data-k="rooms" data-d="1" aria-label="객실 늘리기">+</button></div></div></div>
-    <p class="warn" id="staywarn" hidden></p>
-  </div>
-
-  <div class="panel" id="step-golf"><p class="stepno">STEP 3</p><h2>날짜별 골프장</h2>
-    <p class="note" style="margin:-4px 0 12px">날짜를 누른 뒤 아래 골프장 카드를 고르면 그날 라운드로 들어갑니다. 토·일·공휴일은 주말 요금입니다.</p>
-    <div class="days" id="days"></div>
-    <a class="maplink" id="mapBtn" href="map.html">🗺 골프장 위치·이동 시간 지도 <span>파타야 시내에서 몇 분인지 보기 ›</span></a>
-    <div class="ghead"><b>골프장 목록</b><span id="gcount"></span></div>
-    <div class="courses" id="courses"></div>
-    <p class="note">요금은 1인 18홀, 그린피·캐디피·카트피 포함입니다. 날짜 옆 27홀을 누르면 9홀 요금이 더해집니다. 원화는 환율 기준 대략 금액입니다.</p>
-  </div>
-
-  <div class="panel" id="step-car"><p class="stepno">STEP 4</p><h2>차량</h2>
-    <label>공항</label><div class="seg" id="ap"></div>
-    <label style="margin-top:14px">차종</label><div class="cars" id="cls"></div>
-    <p class="note" id="carnote"></p>
-    <label class="chk"><input type="checkbox" id="pick" checked> 도착일 공항 → 파타야 픽업</label>
-    <label class="chk"><input type="checkbox" id="golfcar" checked> 골프 날 전용 차량</label>
-    <div class="seg" id="gmode" style="margin:2px 0 8px 30px"></div>
-    <label class="chk"><input type="checkbox" id="send" checked> 마지막 날 공항 샌딩</label>
-    <label class="chk"><input type="checkbox" id="full" checked> 마지막 날 하루 종일 이용 후 공항 (수완나품)</label>
-    <p class="warn" id="carwarn" hidden></p>
+    <figure class="v2ph v2ph-c"><img src="images/home/hero-waterside.jpg" alt="시암CC 워터사이드 페어웨이" loading="lazy"><figcaption>시암CC 워터사이드</figcaption></figure>
   </div>
 </section>
 
-<aside class="quote" id="quote">
-  <div class="rindbar"></div>
-  <div class="qh"><h2>예상 견적</h2><small id="qper"></small></div>
-  <div class="chips" id="chips"></div>
-  <div class="total"><div class="big" id="krw"></div>
-    <div class="sub"><span>바트 <b id="tot"></b></span><span>1인 <b id="pp"></b></span></div>
-    <p class="warn" id="qwarn" hidden></p></div>
-  <div class="lines"><table><tbody id="lines"></tbody></table></div>
-  <div class="qfoot"><a class="btn wide" href="#inquiry">이 견적으로 예약 문의</a>
-  <a class="btn wide line" href="#sheet">날짜별 견적서 보기 · 인쇄</a>
-  <button type="button" class="btn wide line" id="shareBtn">견적 링크 복사 (일행에게 공유)</button>
-  <p class="note" id="rate"></p></div>
-</aside>
-</main>
-
-<section class="band sheetband" id="sheet"><div class="in">
-  <div class="sheethead noprint">
-    <div><p class="stepno">견적서</p><h2>날짜별 견적서</h2>
-    <p class="lede2">위에서 고른 일정·인원·숙소·골프장·차량이 수박투어 견적서 양식으로 정리됩니다. 바트와 원화를 함께 표시합니다.</p></div>
-    <div class="sheetbtns"><button type="button" class="btn" id="imgBtn">견적서 이미지로 저장</button>
-    <button type="button" class="btn line" id="printBtn">인쇄 · PDF 저장</button></div>
+<section class="v2facts" aria-label="수박투어 기본 안내">
+  <div class="v2w v2facts-row">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"/></svg><b>공항 3번 게이트</b><span>이름 피켓 들고 미팅</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b>카톡 24시간</b><span>subak0720 상담</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><b>여행자 보험</b><span>1억 원 보장 포함</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><b>미팅·샌딩비 <em class="v2no">NO!</em></b><span>공항 미팅·샌딩 추가 요금 없음</span></div>
   </div>
-  <div class="sheet" id="sheetDoc">
-    <div class="shtop">
-      <div class="shtitle"><h3>태국 여행 견적서</h3><img src="images/logo.png" width="96" height="96" alt="수박투어 로고"></div>
-      <table class="shinfo"><tbody id="shinfo"></tbody></table>
+</section>
+
+<section class="v2golf" id="golf" aria-labelledby="v2golf-t">
+  <div class="v2w">
+    <div class="v2head"><h2 id="v2golf-t">골프장</h2><p>직접 쳐 본 곳부터 보여 드려요</p></div>
+    <div class="v2cards" id="v2cards"></div>
+    <p class="v2more"><a href="map.html">21곳 위치·이동 시간 지도 보기</a></p>
+  </div>
+</section>
+
+<section class="v2stay" id="stay" aria-labelledby="v2stay-t">
+  <div class="v2w v2stay-grid">
+    <figure class="v2ph"><img src="images/home/hero-davinci.jpg" alt="다빈치 풀빌라 4베드룸 수영장" loading="lazy"><figcaption>4베드룸</figcaption></figure>
+    <div class="v2stay-txt">
+      <h2 id="v2stay-t">다빈치 풀빌라</h2>
+      <p>일행끼리 쓰는 다빈치 풀빌라는 침실 3~6개짜리 집을 한 채씩 빌립니다. 아침은 단지 안 식당에서 한식 조식을 먹습니다.</p>
+      <p>객실 단위로 묵는 원파티오 호텔도 조식이 포함돼 있어요. 숙소는 견적 계산기에서 바꿔 보실 수 있습니다.</p>
     </div>
-    <div class="shscroll"><table class="shtable">
-      <thead><tr><th>날짜</th><th>시간</th><th>구분</th><th>상품명</th><th>수량</th><th>단가 (바트)</th><th>합계 (바트)</th><th>합계 (원)</th></tr></thead>
-      <tbody id="shbody"></tbody>
-    </table></div>
-    <table class="shfoot"><tbody>
-      <tr><th>포함사항</th><td colspan="2" id="shincl"></td></tr>
-      <tr><th>불포함 사항</th><td colspan="2" id="shexcl"></td></tr>
-      <tr class="shnote"><td colspan="3" id="shnote"></td></tr>
-      <tr class="shsum"><th>총 합계 금액</th><td id="shthb"></td><td id="shkrw"></td></tr>
-      <tr class="shper"><th id="shperlabel">1인 금액</th><td id="shpthb"></td><td id="shpkrw"></td></tr>
-      <tr class="shper" id="shper2" hidden><th id="shper2label"></th><td id="shp2thb"></td><td id="shp2krw"></td></tr>
-    </tbody></table>
   </div>
-</div></section>
-
-<section class="band" id="included"><div class="in">
-  <h2>견적에 포함되는 것</h2>
-  <p class="lede2">항공권만 따로 준비하시면 됩니다.</p>
-  <div class="feats">
-    <div class="feat"><b>그린피·캐디피·카트피</b><p>고른 골프장의 18홀 라운드 비용이 1인 금액에 모두 들어 있습니다.</p></div>
-    <div class="feat"><b>숙소</b><p>호텔은 객실 수 × 박수, 풀빌라는 1채 × 박수로 계산합니다. 피크·연휴 날짜는 해당 요금이 자동 적용됩니다.</p></div>
-    <div class="feat"><b>전용 차량</b><p>공항 픽업·샌딩과 골프 날 12시간 차량. 기사·유류비·통행료 포함입니다.</p></div>
-    <div class="feat"><b>티오프 예약</b><p>희망 날짜와 골프장을 확인한 뒤 수박투어가 티오프 시간을 직접 잡아 드립니다.</p></div>
-    <div class="feat"><b>여행자 보험</b><p>모든 고객님은 1억 원 보장 여행자 보험에 가입된 상태로 여행하십니다.</p></div>
-  </div>
-  <div class="check"><b>꼭 확인해 주세요</b>
-    <ul>
-      <li>표시 금액은 예상 견적이며, 골프장·숙소 예약 가능 여부를 확인한 뒤 확정됩니다.</li>
-      <li id="li-excl"></li>
-      <li>참고요금 표시가 있는 호텔은 예약 사이트 공개요금 기준이라 확정 시 달라질 수 있습니다.</li>
-      <li>원화 금액은 바트 합계에 환율을 곱한 대략 금액이며, 청구는 확정 견적서 기준입니다.</li>
+  <div class="v2w v2gal">
+    <h3 class="v2gal-t">객실 사진 <span>누르면 크게 볼 수 있어요</span></h3>
+    <ul class="v2gal-list" id="v2gal">
+    <li><a href="images/home/davinci/01.jpg" data-cap="수영장"><img src="images/home/davinci/01-s.jpg" alt="다빈치 풀빌라 수영장" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/02.jpg" data-cap="테라스"><img src="images/home/davinci/02-s.jpg" alt="다빈치 풀빌라 테라스" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/03.jpg" data-cap="거실과 식탁"><img src="images/home/davinci/03-s.jpg" alt="다빈치 풀빌라 거실과 식탁" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/04.jpg" data-cap="거실"><img src="images/home/davinci/04-s.jpg" alt="다빈치 풀빌라 거실" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/05.jpg" data-cap="주방"><img src="images/home/davinci/05-s.jpg" alt="다빈치 풀빌라 주방" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/06.jpg" data-cap="침실"><img src="images/home/davinci/06-s.jpg" alt="다빈치 풀빌라 침실" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/07.jpg" data-cap="침실"><img src="images/home/davinci/07-s.jpg" alt="다빈치 풀빌라 침실" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/08.jpg" data-cap="침실"><img src="images/home/davinci/08-s.jpg" alt="다빈치 풀빌라 침실" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/09.jpg" data-cap="복도"><img src="images/home/davinci/09-s.jpg" alt="다빈치 풀빌라 복도" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/10.jpg" data-cap="조식 식당 더 라운지"><img src="images/home/davinci/10-s.jpg" alt="다빈치 풀빌라 조식 식당 더 라운지" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/11.jpg" data-cap="조식"><img src="images/home/davinci/11-s.jpg" alt="다빈치 풀빌라 조식" loading="lazy" width="480" height="360"></a></li>
+    <li><a href="images/home/davinci/12.jpg" data-cap="조식"><img src="images/home/davinci/12-s.jpg" alt="다빈치 풀빌라 조식" loading="lazy" width="480" height="360"></a></li>
     </ul>
   </div>
-  <p class="note" style="margin-top:14px">골프장별 이동 시간, 캐디팁, 공항 픽업처럼 자주 묻는 내용은 <a href="golf-guide.html">파타야 골프장 안내·자주 묻는 질문</a>에 정리해 두었습니다.</p>
-</div></section>
+</section>
 
-<section class="band alt" id="inquiry"><div class="in inq">
-  <div>
-    <p class="stepno">예약 문의</p>
-    <h2>고른 견적 그대로,<br>수박투어가 확인하고 연락드립니다</h2>
-    <p class="lede2">아래 내용을 복사해 카카오톡으로 보내 주시면 골프장·숙소 예약 가능 여부를 확인한 뒤 확정 견적서를 보내 드립니다. 이 단계에서는 결제가 이루어지지 않습니다.</p>
-    <div class="summary"><b>현재 선택 내역</b><ul id="summary"></ul><div class="sumtot"><span id="sumper"></span><b id="sumkrw"></b></div></div>
+<section class="v2guide" id="guide" aria-labelledby="v2guide-t">
+  <div class="v2w">
+    <div class="v2head"><h2 id="v2guide-t">이용 안내</h2><p>처음 오시는 분이 가장 많이 묻는 것</p></div>
+    <div class="v2nums">
+      <div><span>공항에서 파타야까지</span><b>1시간 20분</b><small>전용 차량, 피켓 미팅 후 바로 출발</small></div>
+      <div><span>첫 라운딩</span><b>다음 날</b><small>도착한 날은 쉬고 다음 날부터 칩니다</small></div>
+      <div><span>골프 날 전용 차량</span><b>12시간</b><small>기사 포함, 숙소에서 골프장까지</small></div>
+    </div>
+    <div class="v2notes">
+      <div><b>견적에 들어 있는 것</b><p>그린피·캐디피·카트피, 숙소, 공항 픽업·샌딩, 골프 날 전용 차량, 여행자 보험.</p></div>
+      <div><b>따로 준비하실 것</b><p>항공권과 캐디팁(1라운드 기본 400바트, 시암·치찬 500바트).</p></div>
+      <div><b>출국 날</b><p>라운딩을 마치고 그대로 공항으로 가는 일정도 짤 수 있습니다.</p></div>
+      <div><b>예약 확정</b><p>견적을 카톡으로 보내 주시면 골프장·숙소 예약 가능 여부를 확인한 뒤 확정 견적서를 보내 드립니다.</p></div>
+    </div>
   </div>
-  <form class="req" id="req">
-    <div class="row"><div><label for="nm">이름</label><input id="nm" autocomplete="name" placeholder="홍길동"></div><div><label for="ct">연락처 또는 카톡 ID</label><input id="ct" placeholder="010-0000-0000"></div></div>
-    <div><label for="tee">티오프 희망 시간</label><select id="tee"><option>상관없음</option><option>오전</option><option>오후</option></select></div>
-    <div class="hp" aria-hidden="true"><label for="hp">이 칸은 비워 두세요</label><input id="hp" tabindex="-1" autocomplete="off"></div>
-    <div><label for="memo">요청사항 (선택)</label><textarea id="memo" rows="4" placeholder="티오프 오전 희망, 항공편, 같은 방 배정 등"></textarea></div>
-    <a class="btn wide kakao" id="kakaoBtn" href="https://pf.kakao.com/_FglKb/chat" target="_blank" rel="noopener">예약문의 및 카카오톡 채널 연결</a>
-    <p class="warn" id="reqwarn" hidden></p>
-    <p class="done" id="done" hidden><span id="sentmsg"></span>문의 내용이 복사됐어요. 열린 카카오톡 채팅창에 붙여넣기 해서 보내 주세요. 창이 안 열렸다면 <a id="kakaolink" href="https://pf.kakao.com/_FglKb/chat" target="_blank" rel="noopener">여기를 눌러 채널을 여세요</a>.</p>
-    <div class="contact" id="contact"></div>
-  </form>
-</div></section>
+</section>
+
+<section class="v2letter" aria-label="수박투어 인사">
+  <div class="v2w">
+    <div class="v2letter-card">
+      <p class="v2letter-big">파타야에서 기다리고 있겠습니다.</p>
+      <p>저희는 파타야에 살면서 골프장을 직접 돌고, 그날 코스 상태를 블로그에 남깁니다.<br>그 기록으로 일정을 짜 드립니다. 궁금한 건 카카오톡으로 편하게 물어봐 주세요.</p>
+      <p class="v2letter-sign">수박투어 드림</p>
+      <div class="v2letter-btns"><a class="v2btn" href="quote.html">견적 계산하기</a><a class="v2btn v2btn-line" href="https://pf.kakao.com/_FglKb/chat" target="_blank" rel="noopener">카카오톡 상담</a><a class="v2btn v2btn-line" href="https://blog.naver.com/subaktour" target="_blank" rel="noopener">라운딩 후기 블로그</a></div>
+    </div>
+  </div>
+</section>
 
 <footer class="foot"><div class="in footin"><img src="images/logo.png" width="84" height="84" alt="수박투어 로고"><div id="foot"></div></div></footer>
-<div class="bar"><span>예상 <b id="barkrw"></b></span><a href="#quote">견적 보기</a></div>
 
-<!-- 요금·설정 (요금은 이 파일에서 고칩니다. 더블클릭하지 말고 메모장으로 여세요) -->
 <script src="data/prices.js"></script>
-<!-- 계산 로직 -->
-<script src="js/app.js"></script>
+<dialog class="v2lb" id="v2lb" aria-label="사진 크게 보기"><img alt=""><p class="v2lb-cap"></p><button type="button" class="v2lb-x" aria-label="닫기">×</button><button type="button" class="v2lb-p" aria-label="이전 사진">‹</button><button type="button" class="v2lb-n" aria-label="다음 사진">›</button></dialog>
+<script src="js/home.js"></script>
 </body>
 </html>
