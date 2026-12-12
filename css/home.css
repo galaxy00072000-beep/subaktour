@@ -223,10 +223,4 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--v2btn);outline-offs
 .v2pickup .v2gal-4{grid-template-columns:repeat(4,1fr)}
 .v2gal-note{margin:-8px 0 14px;font-size:13.5px;color:var(--v2q)}
 .v2pickup-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(40px,5vw,64px)}
-@media (max-width:900px){.v2pickup .v2gal-list,.v2pickup .v2gal-4{grid-template-columns:repeat(2,1fr)}}/* 홈 이용 안내 아래 공항 미팅·차량 사진 띠 → pickup.html */
-.v2pk{margin-top:clamp(40px,5vw,64px)}
-.v2pk-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.v2pk-list img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
-.v2pk-more{display:inline-block;margin-top:12px;font-size:14.5px;font-weight:600;color:var(--v2btn);text-decoration:none}
-.v2pk-more:hover{text-decoration:underline}
-@media (max-width:900px){.v2pk-list{gap:6px}}
+@media (max-width:900px){.v2pickup .v2gal-list,.v2pickup .v2gal-4{grid-template-columns:repeat(2,1fr)}}
