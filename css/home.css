@@ -216,3 +216,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--v2btn);outline-offs
   .v2stay-grid>.v2ph{aspect-ratio:4/3}
 }
 @media (prefers-reduced-motion:reduce){.v2slides figure{transition:none}}
+
+/* 차량·공항 미팅 페이지 (pickup.html, 2026-12-12) */
+.v2pickup .v2guide{padding:clamp(28px,4vw,48px) 0;background:transparent}
+.v2pickup .v2gal-list{grid-template-columns:repeat(5,1fr)}
+.v2pickup .v2gal-4{grid-template-columns:repeat(4,1fr)}
+.v2gal-note{margin:-8px 0 14px;font-size:13.5px;color:var(--v2q)}
+.v2pickup-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(40px,5vw,64px)}
+@media (max-width:900px){.v2pickup .v2gal-list,.v2pickup .v2gal-4{grid-template-columns:repeat(2,1fr)}}

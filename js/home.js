@@ -58,8 +58,8 @@
     if (f) f.innerHTML = '<b>수박투어</b> · 태국 파타야 골프 전문 여행사 · 사업자번호 ' + (C2.bizNo || '') + '<br>한국 ' + (C2.korea || '') + ' · 태국 ' + (C2.thailand || '') + ' · 카카오톡 ' + D.kakaoId;
   }
 
-  /* 객실 사진: 누르면 크게 (이전·다음, 화살표 키, 바깥 누르면 닫힘) */
-  var gal = document.querySelectorAll('#v2gal a'), lb = document.getElementById('v2lb');
+  /* 사진 모음(객실·차량·공항): 누르면 크게 (이전·다음, 화살표 키, 바깥 누르면 닫힘) */
+  var gal = document.querySelectorAll('.v2gal-list a'), lb = document.getElementById('v2lb');
   if (gal.length && lb && lb.showModal) {
     var li = 0, im = lb.querySelector('img'), cap = lb.querySelector('.v2lb-cap');
     var open = function (i) { li = (i + gal.length) % gal.length; im.src = gal[li].getAttribute('href'); im.alt = gal[li].querySelector('img').alt; cap.textContent = gal[li].getAttribute('data-cap') + '  ' + (li + 1) + ' / ' + gal.length; if (!lb.open) lb.showModal(); };
