@@ -60,6 +60,9 @@
   // 처음에는 도착일을 비워 둠 → 손님이 고르기 전에는 금액 대신 '도착일을 골라 주세요' (공유 링크로 열면 그 날짜)
   $('arr').value = '';
   const hasArr = () => !!$('arr').value;
+  /* 방문 기록(GA4). 함수 선언이라 render()보다 먼저 써도 됨 */
+  function ev(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (err) { /* 통계 실패는 무시 */ } }
+  var FUNNEL = { fromLink: false, shown: false, arrPicked: false };
   // 도착일이 없을 때도 화면 구조(1일차·2일차…)를 만들려고 내부적으로만 defArr를 씀. 날짜·금액은 hasArr()일 때만 보여 줌
   const arrival = () => { const v = $('arr').value; return !v ? defArr : v < minArr ? minArr : v; };
   const dayLabel = (i, d) => hasArr() ? short(d) : `${i + 1}일차`;
@@ -253,6 +256,8 @@
     const rounds = Object.entries(S.golf).filter(([k, v]) => v && Number(k) <= S.nights).length;
     $('krw').textContent = on ? `₩ ${fmt(krw)}` : '도착일을 골라 주세요'; $('barkrw').textContent = on ? `₩ ${fmt(krw)}` : '도착일 선택';
     $('krw').classList.toggle('pending', !on);
+    if ($('arrhint')) $('arrhint').hidden = on;   // 도착일 안내 띠: 날짜를 고르면 숨김
+    if (on && !FUNNEL.shown) { FUNNEL.shown = true; ev('quote_price_shown', { from_link: FUNNEL.fromLink ? 1 : 0, nights: S.nights }); }
     $('tot').textContent = on ? `฿ ${fmt(sum)}` : '-';
     const per = perPerson(sum, golfSum);
     $('pp').textContent = on ? per.text : '-';
@@ -365,7 +370,8 @@
     }
   }
   /* 구글 애널리틱스(GA4)에 손님이 누른 버튼 기록 (index.html에 GA4 코드가 없으면 아무 일도 안 함) */
-  const track = (name, params) => { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (err) { /* 통계 실패는 무시 */ } };
+  const track = (name, params) => ev(name, params);
+
   $('printBtn').addEventListener('click', () => { track('print_quote'); renderSheet(); window.print(); });
   ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if (e.target.id === 'nm' || e.target.id === 'tee') renderSheet(); }));
 
@@ -444,7 +450,7 @@
   function loadFromHash() {
     const m = location.hash.match(/^#q=(.+)$/);
     if (!m) return;
-    track('open_quote_link');
+    track('open_quote_link'); FUNNEL.fromLink = true;
     try {
       const p = new URLSearchParams(decodeURIComponent(m[1]));
       const num = (k, [lo, hi], d) => p.has(k) && Number.isFinite(Number(p.get(k))) ? Math.min(hi, Math.max(lo, Number(p.get(k)))) : d;
@@ -536,7 +542,10 @@
       S.golf[i] = e.target.value; S.active = i;
       if (i === S.nights && e.target.value) $('full').checked = true;
       render();
-    } else if (['arr', 'pick', 'golfcar', 'send', 'full'].includes(e.target.id)) render();
+    } else if (['arr', 'pick', 'golfcar', 'send', 'full'].includes(e.target.id)) {
+      if (e.target.id === 'arr' && e.target.value && !FUNNEL.arrPicked) { FUNNEL.arrPicked = true; ev('select_arrival', { from_link: FUNNEL.fromLink ? 1 : 0 }); }
+      render();
+    }
   });
 
   /* ── 예약 문의: 견적 내용을 복사해 카카오톡으로 보내게 함 ── */
@@ -544,35 +553,29 @@
   function inquiryText() {
     const { days, sum, krw, asks, per } = renderQuote(), arr = arrival();
     const txt = ['[수박투어 예약 문의]', `이름: ${$('nm').value || '-'} / 연락처: ${$('ct').value || '-'}`,
-      `일정: ${short(arr)} ~ ${short(addDay(arr, S.nights))} (${S.nights}박) / 골프 ${S.golfers}명 + 동반 ${S.guests}명`,
+      hasArr() ? `일정: ${short(arr)} ~ ${short(addDay(arr, S.nights))} (${S.nights}박) / 골프 ${S.golfers}명 + 동반 ${S.guests}명`
+        : `일정: 도착일 미정 (${S.nights}박 ${S.nights + 1}일) / 골프 ${S.golfers}명 + 동반 ${S.guests}명`,
+      ...(!hasArr() ? [...Object.entries(S.golf).filter(([k, v]) => v && Number(k) <= S.nights).sort((a, b) => a[0] - b[0]).map(([k, v]) => `- ${Number(k) + 1}일차 ${v}`),
+        `숙소: ${S.stay || '없음'}`, '금액: 도착일이 정해지면 그 날짜 요금으로 안내 부탁드립니다',
+        `티오프 희망: ${$('tee').value}`, `요청사항: ${$('memo').value || '-'}`] : []),
+    ].concat(!hasArr() ? [] : [
       ...days.flatMap(d => [`■ ${short(d.d)}`, ...d.rows.map(([k, n, q, p, ask]) => ask ? `- ${k} | ${n} × ${q} = 요금 확인 필요` : `- ${k} | ${n} × ${q} = ${fmt(q * p)}바트`)]),
       `예상 합계: ${fmt(sum)}바트 (약 ${fmt(krw)}원)${asks ? ` · 요금 확인 필요 ${asks}건 제외` : ''}`,
       per.split ? `1인: 골프 약 ${fmt(per.gK)}원 / 동반 약 ${fmt(per.cK)}원` : `1인: 약 ${fmt(per.gK)}원`,
-      `티오프 희망: ${$('tee').value}`, `요청사항: ${$('memo').value || '-'}`].join('\n');
+      `티오프 희망: ${$('tee').value}`, `요청사항: ${$('memo').value || '-'}`]).join('\n');
     return txt;
   }
   let lastSent = 0;
   function copyInquiry(e) {
-    // 도착일이 없으면 일정을 알 수 없으므로 먼저 고르게 함
-    if (!hasArr()) {
-      e.preventDefault();
-      $('reqwarn').textContent = '태국 도착일을 먼저 골라 주세요.';
-      $('reqwarn').hidden = false; $('arr').focus();
-      return;
-    }
-    // 자동 전송을 켰으면 이름·연락처가 있어야 사장님이 답할 수 있으므로 먼저 확인
-    if (D.inquiryUrl && (!$('nm').value.trim() || !$('ct').value.trim())) {
-      e.preventDefault();
-      $('reqwarn').textContent = '이름과 연락처(또는 카톡 ID)를 입력해 주세요. 확인 후 연락드립니다.';
-      $('reqwarn').hidden = false; (!$('nm').value.trim() ? $('nm') : $('ct')).focus();
-      return;
-    }
+    // 2026-12-13: 도착일·이름·연락처가 없어도 카톡은 바로 열림 (문의 문턱 낮추기).
+    // 메일 자동 전송은 이름·연락처가 있을 때만 (없으면 사장님이 답할 곳이 카톡뿐)
+    const named = !!($('nm').value.trim() && $('ct').value.trim());
     $('reqwarn').hidden = true;
-    track('generate_lead', { nights: S.nights, stay: S.stay });
+    track('generate_lead', { nights: S.nights, stay: S.stay, has_date: hasArr() ? 1 : 0, has_contact: named ? 1 : 0 });
     const txt = inquiryText(), now = Date.now();
     $('sentmsg').textContent = '';
     // 스팸 방지: 숨은 칸(hp)이 채워졌으면 로봇으로 보고 보내지 않음, 60초 안에 다시 누르면 중복 전송 안 함
-    if (D.inquiryUrl && !$('hp').value) {
+    if (D.inquiryUrl && named && !$('hp').value) {
       if (now - lastSent > 60000) { lastSent = now; sendInquiry(txt); }
       else $('sentmsg').textContent = '방금 보낸 문의가 있어서 다시 보내지 않았어요. ';
     }
@@ -583,10 +586,10 @@
   function sendInquiry(txt) {
     const { days, sum, krw } = renderQuote(), arr = arrival(), stay = findStay(S.stay);
     const golf = Object.entries(S.golf).filter(([k, v]) => v && Number(k) <= S.nights).sort((a, b) => a[0] - b[0])
-      .map(([k, v]) => { const dd = addDay(arr, Number(k)), gg = rateOn(findGolf(v), dd); return `${md(dd)} ${golfName(gg, is27(Number(k), gg))}`; }).join(', ');
-    const body = { name: $('nm').value.trim(), contact: $('ct').value.trim(), start: arr, end: addDay(arr, S.nights), nights: S.nights,
+      .map(([k, v]) => { const dd = addDay(arr, Number(k)), gg = rateOn(findGolf(v), dd); return `${hasArr() ? md(dd) : `${Number(k) + 1}일차`} ${golfName(gg, is27(Number(k), gg))}`; }).join(', ');
+    const body = { name: $('nm').value.trim(), contact: $('ct').value.trim(), start: hasArr() ? arr : '도착일 미정', end: hasArr() ? addDay(arr, S.nights) : '', nights: S.nights,
       golfers: S.golfers, guests: S.guests, stay: stay ? stay.name + (stay.group.type === 'room' ? ` ${S.rooms}실` : '') : '없음',
-      golf, car: `${S.cls} · ${S.ap}`, totalThb: sum, totalKrw: krw, memo: `[티오프 ${$('tee').value}] ${$('memo').value.trim()}`.trim(), text: txt };
+      golf, car: `${S.cls} · ${S.ap}`, totalThb: hasArr() ? sum : '', totalKrw: hasArr() ? krw : '', memo: `[티오프 ${$('tee').value}] ${$('memo').value.trim()}`.trim(), text: txt };
     $('sentmsg').textContent = '수박투어에 문의가 전송됐어요. 골프장·숙소 예약 가능 여부를 확인한 뒤 확정 견적을 보내 드릴게요. ';
     try {
       fetch(D.inquiryUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
@@ -606,7 +609,8 @@
   if ($('st-stay')) $('st-stay').textContent = `${STAYS.length}곳`;
   $('li-excl').textContent = `불포함: ${D.excluded}`;
   if (D.kakaoUrl) { $('kakaoBtn').href = D.kakaoUrl; $('kakaolink').href = D.kakaoUrl; }
-  $('contact').innerHTML = `카카오톡 채널 <a href="${D.kakaoUrl}" target="_blank" rel="noopener"><b>수박투어</b></a> · 카카오톡 ID <b>${D.kakaoId}</b> · 한국 <b>${C.korea || ''}</b> · 태국 <b>${C.thailand || ''}</b>`;
+  const tel = n => `<a href="tel:${String(n).replace(/[^0-9+]/g, '')}"><b>${n}</b></a>`;
+  $('contact').innerHTML = `카카오톡 채널 <a href="${D.kakaoUrl}" target="_blank" rel="noopener" data-kakao="contact_line"><b>수박투어</b></a> · 카카오톡 ID <b>${D.kakaoId}</b> · 한국 ${C.korea ? tel(C.korea) : ''} · 태국 ${C.thailand ? tel(C.thailand) : ''}`;
   $('foot').innerHTML = `<b>수박투어</b> · 태국 파타야 골프 전문 여행사 · 사업자번호 ${C.bizNo || ''}<br>한국 ${C.korea || ''} · 태국 ${C.thailand || ''} · 카카오톡 ${D.kakaoId}`;
   /* ── 환율: 구글 시트 '환율' 탭의 '홈페이지 적용 환율'(Apps Script 주소?type=rate)을 받아 씀.
         연결이 안 되면 prices.js의 rate 그대로 (그래서 처음 화면은 항상 바로 계산됨) ── */
@@ -629,7 +633,21 @@
       .finally(() => clearTimeout(timer));
   }
 
+  /* 2026-12-13 문의 늘리기: 카톡·전화 누른 곳 기록, 도착일 안내 띠 버튼, 아래 띠 '카톡 문의' */
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a'); if (!a) return;
+    if (a.dataset.kakao) ev('kakao_click', { place: a.dataset.kakao, has_date: hasArr() ? 1 : 0 });
+    else if (/^tel:/.test(a.getAttribute('href') || '')) ev('phone_click', { place: 'quote' });
+  });
+  $('kakaoBtn').dataset.kakao = 'inquiry'; $('kakaolink').dataset.kakao = 'inquiry_retry';
+  if ($('barkakao')) $('barkakao').addEventListener('click', () => ev('bar_inquiry_click', { has_date: hasArr() ? 1 : 0 }));
+  if ($('arrhintbtn')) $('arrhintbtn').addEventListener('click', () => {
+    ev('arrival_hint_click', { from_link: FUNNEL.fromLink ? 1 : 0 });
+    const el = $('arr'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus();
+    try { if (el.showPicker) el.showPicker(); } catch (err) { /* 달력 자동 열기를 막는 브라우저도 있음 */ }
+  });
   loadFromHash();   // 공유 링크(#q=...)로 열었으면 그 견적으로 채움
+  if (FUNNEL.fromLink && $('arrhinttx')) $('arrhinttx').textContent = '블로그에서 고른 일정이 들어 있어요. 태국 도착일만 고르면 금액이 바로 나옵니다.';
   render();
   loadLiveRate();
 })();

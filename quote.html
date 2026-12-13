@@ -52,10 +52,12 @@
 <nav class="v2nav"><div class="v2nav-in">
   <a class="v2brand" href="index.html"><img src="images/logo.png" width="36" height="36" alt="">수박투어</a>
   <div class="v2links"><a href="index.html#golf">골프장</a><a href="index.html#stay">숙소</a><a href="index.html#guide">이용 안내</a><a href="pickup.html">차량·공항</a><a href="quote.html" aria-current="page">견적</a><a href="reviews.html">이용후기</a><a href="contact.html">문의하기</a><a href="https://blog.naver.com/subaktour" target="_blank" rel="noopener">블로그</a></div>
-  <a class="v2book" href="https://pf.kakao.com/_FglKb/chat" target="_blank" rel="noopener">카톡 상담</a>
+  <a class="v2book" href="https://pf.kakao.com/_FglKb/chat" target="_blank" rel="noopener" data-kakao="nav">카톡 상담</a>
 </div></nav>
 
 <div class="v2tocalc" id="calc-top"><div class="v2w v2head"><h2>견적 계산</h2><p>추천 코스를 누르거나 도착일부터 골라 보세요</p></div></div>
+
+<div class="v2w"><div class="arrhint" id="arrhint" hidden><span id="arrhinttx">태국 도착일만 고르면 이 일정의 금액이 바로 나옵니다.</span><button type="button" id="arrhintbtn">도착일 고르기</button></div></div>
 
 <main class="wrap" id="calc">
 <section>
@@ -175,10 +177,11 @@
     <div class="summary"><b>현재 선택 내역</b><ul id="summary"></ul><div class="sumtot"><span id="sumper"></span><b id="sumkrw"></b></div></div>
   </div>
   <form class="req" id="req">
-    <div class="row"><div><label for="nm">이름</label><input id="nm" autocomplete="name" placeholder="홍길동"></div><div><label for="ct">연락처 또는 카톡 ID</label><input id="ct" placeholder="010-0000-0000"></div></div>
+    <div class="row"><div><label for="nm">이름 <span class="opt">(선택)</span></label><input id="nm" autocomplete="name" placeholder="홍길동"></div><div><label for="ct">연락처 또는 카톡 ID <span class="opt">(선택)</span></label><input id="ct" placeholder="010-0000-0000"></div></div>
     <div><label for="tee">티오프 희망 시간</label><select id="tee"><option>상관없음</option><option>오전</option><option>오후</option></select></div>
     <div class="hp" aria-hidden="true"><label for="hp">이 칸은 비워 두세요</label><input id="hp" tabindex="-1" autocomplete="off"></div>
     <div><label for="memo">요청사항 (선택)</label><textarea id="memo" rows="4" placeholder="티오프 오전 희망, 항공편, 같은 방 배정 등"></textarea></div>
+    <p class="note" style="margin:0">이름·연락처를 적어 주시면 카톡과 함께 문의 메일도 수박투어에 전달됩니다. 비워 두셔도 카톡으로 바로 문의할 수 있어요.</p>
     <a class="btn wide kakao" id="kakaoBtn" href="https://pf.kakao.com/_FglKb/chat" target="_blank" rel="noopener">예약문의 및 카카오톡 채널 연결</a>
     <p class="warn" id="reqwarn" hidden></p>
     <p class="done" id="done" hidden><span id="sentmsg"></span>문의 내용이 복사됐어요. 열린 카카오톡 채팅창에 붙여넣기 해서 보내 주세요. 창이 안 열렸다면 <a id="kakaolink" href="https://pf.kakao.com/_FglKb/chat" target="_blank" rel="noopener">여기를 눌러 채널을 여세요</a>.</p>
@@ -187,7 +190,7 @@
 </div></section>
 
 <footer class="foot"><div class="in footin"><img src="images/logo.png" width="84" height="84" alt="수박투어 로고"><div id="foot"></div></div></footer>
-<div class="bar"><span>예상 <b id="barkrw"></b></span><a href="#quote">견적 보기</a></div>
+<div class="bar"><span>예상 <b id="barkrw"></b></span><span class="barbtns"><a href="#quote">견적 보기</a><a class="barkakao" href="#inquiry" id="barkakao">카톡 문의</a></span></div>
 
 <!-- 요금·설정 (요금은 data/prices.js 에서 고칩니다) -->
 <script src="data/prices.js"></script>

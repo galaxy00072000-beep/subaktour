@@ -262,3 +262,11 @@ td.n small.w{display:block;font-size:12px;color:var(--quiet)}
 .maplink{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:16px 0 0;padding:12px 16px;border:1px solid var(--rind2);border-radius:12px;background:var(--mint);color:var(--rind2);font-weight:600;text-decoration:none}
 .maplink span{font-weight:500;font-size:14px;color:var(--quiet)}
 .maplink:hover{background:color-mix(in srgb,var(--mint) 70%,var(--rind2) 12%)}
+
+/* 2026-12-13 예약 문의 늘리기: 도착일 안내 띠 · 선택 칸 표시 · 아래 띠 카톡 버튼 */
+.arrhint{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:14px auto 0;padding:12px 16px;border-radius:12px;background:#fff4d6;border:2px solid #f2b705;color:#3a2a00;font-weight:700}
+.arrhint[hidden]{display:none}
+.arrhint button{border:0;border-radius:999px;padding:9px 18px;background:var(--flesh);color:#fff;font:700 15px "Gothic A1",sans-serif;cursor:pointer}
+label .opt{font-weight:400;color:var(--muted,#777);font-size:.9em}
+.barbtns{display:flex;gap:14px;align-items:center}
+.bar a.barkakao{background:#fee500;color:#191919;border-radius:999px;padding:7px 14px;font-weight:700}
