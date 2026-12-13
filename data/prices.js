@@ -9,7 +9,7 @@ window.SUBAK = {
   contact: { korea: '010-3812-1834', thailand: '084-260-3611', bizNo: '424-130-2897' },
   bank: '신한은행 110-323-645022 (예금주 수박투어)',
   showReferenceHotels: false,
-  joinNoticeMax: 3,
+  joinNoticeMax: 2,
   presets: [
     { title: '3박 5일 실속 골프', desc: '원파티오 호텔 3박 · 부라파 · 방프라 · 헤르메스', nights: 3, golfers: 4, guests: 0,
       stay: '원파티오 Deluxe', golf: { 1: '부라파 18홀', 2: '방프라 18홀', 3: '헤르메스 18홀' } },
