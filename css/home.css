@@ -224,3 +224,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--v2btn);outline-offs
 .v2gal-note{margin:-8px 0 14px;font-size:13.5px;color:var(--v2q)}
 .v2pickup-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(40px,5vw,64px)}
 @media (max-width:900px){.v2pickup .v2gal-list,.v2pickup .v2gal-4{grid-template-columns:repeat(2,1fr)}}
+/* 파타야 지도 페이지 (2026-12-18) */
+.v2map-list{grid-template-columns:1fr!important}
+.v2map-list img{aspect-ratio:auto;object-fit:contain;border:1px solid #e4e1d8}
+.v2map-list a:hover img{transform:none}
+.v2map-tall{max-width:760px}
+.v2pmap-list{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:clamp(36px,5vw,56px)}
+.v2pmap-list h2{margin:0 0 10px;font-size:17px;color:var(--v2ink)}
+.v2pmap-list ul{list-style:none;margin:0;padding:0}
+.v2pmap-list li{padding:9px 0;border-top:1px solid #ebe8df;font-size:14.5px;color:var(--v2q);line-height:1.5}
+.v2pmap-list li b{display:block;color:var(--v2ink);font-size:15.5px}
+.v2pmap-note{margin-top:22px;font-size:13.5px;color:var(--v2q)}
+@media (max-width:900px){.v2pmap-list{grid-template-columns:1fr;gap:18px}}
