@@ -120,6 +120,8 @@ tr.dh td{border:0;padding-top:12px;font-weight:600;color:var(--rind2)}
 .qfoot{padding:14px 20px 18px;border-top:1px solid var(--rule)}
 .big.flash{color:var(--rind2)}
 .big.pending{font-size:24px;color:var(--quiet);white-space:normal}
+.big .bigl{display:block;font-size:15px;font-weight:700;color:var(--quiet);letter-spacing:0;margin-bottom:2px}
+.qfoot .done{margin:-2px 0 4px;font-size:14px}
 input.need{outline:2px solid var(--flesh);outline-offset:1px}
 @media(prefers-reduced-motion:no-preference){.big{transition:color .2s}}
 /* bands */

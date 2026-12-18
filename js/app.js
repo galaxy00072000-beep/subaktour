@@ -160,7 +160,7 @@
     $('o-rooms').textContent = `${S.rooms}실`;
     const arr = arrival();
     const on = hasArr();
-    $('period').textContent = `태국 ${S.nights}박 ${S.nights + 1}일 · ${on ? `${short(arr)} ~ ${short(addDay(arr, S.nights))}` : '도착일 미정'} · 총 ${total()}명`;
+    $('period').textContent = `${pLabel()} · ${on ? `${short(arr)} ~ ${short(addDay(arr, S.nights))}` : '도착일 미정'} · 총 ${total()}명`;
     $('arr').classList.toggle('need', !on);
     const jw = [];
     if (!on) jw.push(NEED);
@@ -254,16 +254,21 @@
     $('lines').innerHTML = !on ? `<tr><td>${NEED}</td></tr>` : h || '<tr><td>항목을 골라 주세요.</td></tr>';
     const krw = won(sum), t = Math.max(1, total()), stay = findStay(S.stay);
     const rounds = Object.entries(S.golf).filter(([k, v]) => v && Number(k) <= S.nights).length;
-    $('krw').textContent = on ? `₩ ${fmt(krw)}` : '도착일을 골라 주세요'; $('barkrw').textContent = on ? `₩ ${fmt(krw)}` : '도착일 선택';
+    const per = perPerson(sum, golfSum);
+    // 2026-12-18: 큰 글씨는 1인 금액(손님은 1인 금액으로 비교), 총액은 아래 작은 줄
+    const pl = per.split ? '골프 1인' : '1인';
+    if (on) $('krw').innerHTML = `<small class="bigl">${pl}</small>₩ ${fmt(per.gK)}`; else $('krw').textContent = '도착일을 골라 주세요';
+    $('barl').textContent = on ? `${pl} 예상` : '예상'; $('barkrw').textContent = on ? `₩ ${fmt(per.gK)}` : '도착일 선택';
     $('krw').classList.toggle('pending', !on);
     if ($('arrhint')) $('arrhint').hidden = on;   // 도착일 안내 띠: 날짜를 고르면 숨김
     if (on && !FUNNEL.shown) { FUNNEL.shown = true; ev('quote_price_shown', { from_link: FUNNEL.fromLink ? 1 : 0, nights: S.nights }); }
-    $('tot').textContent = on ? `฿ ${fmt(sum)}` : '-';
-    const per = perPerson(sum, golfSum);
-    $('pp').textContent = on ? per.text : '-';
+    $('totl').textContent = `${t}명 총`;
+    $('tot').textContent = on ? `₩ ${fmt(krw)} · ฿ ${fmt(sum)}` : '-';
+    $('ppw').hidden = !(on && per.split);
+    $('pp').textContent = on && per.split ? `₩ ${fmt(per.cK)}` : '-';
     $('qwarn').hidden = !asks || !on;
     $('qwarn').textContent = `요금 확인이 필요한 항목 ${asks}개는 합계에서 빠져 있어요. 문의 주시면 확인해 드려요.`;
-    $('qper').textContent = `${S.nights}박 ${S.nights + 1}일`;
+    $('qper').textContent = pLabel();
     $('chips').innerHTML = [`${total()}명`, `${rounds}라운드`, stay ? stay.name : '숙소 없음', `${S.cls} ${cars}대`].map(c => `<span>${c}</span>`).join('');
     $('rate').textContent = `환율 1바트 = ${D.rate}원 (${D.rateNote}) · 요금 기준일 ${D.updated} · 예상 견적이며 예약 가능 여부 확인 후 확정됩니다.`;
     $('carnote').textContent = `총 ${total()}명 → ${S.cls} ${cars}대`;
@@ -276,7 +281,7 @@
     const arr = arrival();
     const golfLines = Object.entries(S.golf).filter(([k, v]) => v && Number(k) <= S.nights).sort((a, b) => a[0] - b[0]).map(([k, v]) => { const dd = addDay(arr, Number(k)), gg = rateOn(findGolf(v), dd); return `${on ? md(dd) : `${Number(k) + 1}일차`} ${golfName(gg, is27(Number(k), gg))}`; });
     $('summary').innerHTML = [
-      on ? `일정: ${short(arr)} ~ ${short(addDay(arr, S.nights))} (${S.nights}박 ${S.nights + 1}일)` : `일정: 도착일 미정 (${S.nights}박 ${S.nights + 1}일)`,
+      on ? `일정: ${short(arr)} ~ ${short(addDay(arr, S.nights))} (${pLabel()})` : `일정: 도착일 미정 (${pLabel()})`,
       `인원: 골프 ${S.golfers}명 + 동반 ${S.guests}명`,
       `숙소: ${stay ? `${stay.name}${stay.group.type === 'room' ? ` ${S.rooms}실` : ''}` : '없음'}`,
       `골프: ${golfLines.length ? golfLines.join(', ') : '없음'}`,
@@ -290,6 +295,8 @@
   }
 
   /* ── 1인 금액: 동반 인원이 있으면 골프비는 골퍼끼리, 숙소·차량은 전체 인원으로 나눔 ── */
+  // 2026-12-18: 블로그·추천 코스와 같은 한국식 표기(3박 5일)를 먼저, 태국 현지 날짜는 괄호로
+  const pLabel = () => `${S.nights}박 ${S.nights + 2}일 (태국 ${S.nights}박 ${S.nights + 1}일)`;
   function perPerson(sum, golfSum) {
     const t = Math.max(1, total());
     if (!S.guests) {
@@ -553,8 +560,8 @@
   function inquiryText() {
     const { days, sum, krw, asks, per } = renderQuote(), arr = arrival();
     const txt = ['[수박투어 예약 문의]', `이름: ${$('nm').value || '-'} / 연락처: ${$('ct').value || '-'}`,
-      hasArr() ? `일정: ${short(arr)} ~ ${short(addDay(arr, S.nights))} (${S.nights}박) / 골프 ${S.golfers}명 + 동반 ${S.guests}명`
-        : `일정: 도착일 미정 (${S.nights}박 ${S.nights + 1}일) / 골프 ${S.golfers}명 + 동반 ${S.guests}명`,
+      hasArr() ? `일정: ${short(arr)} ~ ${short(addDay(arr, S.nights))} (${pLabel()}) / 골프 ${S.golfers}명 + 동반 ${S.guests}명`
+        : `일정: 도착일 미정 (${pLabel()}) / 골프 ${S.golfers}명 + 동반 ${S.guests}명`,
       ...(!hasArr() ? [...Object.entries(S.golf).filter(([k, v]) => v && Number(k) <= S.nights).sort((a, b) => a[0] - b[0]).map(([k, v]) => `- ${Number(k) + 1}일차 ${v}`),
         `숙소: ${S.stay || '없음'}`, '금액: 도착일이 정해지면 그 날짜 요금으로 안내 부탁드립니다',
         `티오프 희망: ${$('tee').value}`, `요청사항: ${$('memo').value || '-'}`] : []),
@@ -601,6 +608,8 @@
     document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove();
   }
   $('kakaoBtn').addEventListener('click', copyInquiry);   // 기본 동작(채널 링크 열기)은 그대로
+  // 2026-12-18: 금액 바로 아래 '이 견적 그대로 카톡으로 보내기' (이름·연락처 없이 복사 + 채널 열기)
+  if ($('qkakao')) $('qkakao').addEventListener('click', e => { copyInquiry(e); $('qkdone').hidden = false; });
   $('req').addEventListener('submit', e => { e.preventDefault(); $('kakaoBtn').click(); });
 
   /* ── 고정 문구 ── */
@@ -608,7 +617,7 @@
   if ($('st-golf')) $('st-golf').textContent = `${D.golf.length}곳`;   // 홈 화면에만 있음
   if ($('st-stay')) $('st-stay').textContent = `${STAYS.length}곳`;
   $('li-excl').textContent = `불포함: ${D.excluded}`;
-  if (D.kakaoUrl) { $('kakaoBtn').href = D.kakaoUrl; $('kakaolink').href = D.kakaoUrl; }
+  if (D.kakaoUrl) { $('kakaoBtn').href = D.kakaoUrl; $('kakaolink').href = D.kakaoUrl; if ($('qkakao')) $('qkakao').href = D.kakaoUrl; }
   const tel = n => `<a href="tel:${String(n).replace(/[^0-9+]/g, '')}"><b>${n}</b></a>`;
   $('contact').innerHTML = `카카오톡 채널 <a href="${D.kakaoUrl}" target="_blank" rel="noopener" data-kakao="contact_line"><b>수박투어</b></a> · 카카오톡 ID <b>${D.kakaoId}</b> · 한국 ${C.korea ? tel(C.korea) : ''} · 태국 ${C.thailand ? tel(C.thailand) : ''}`;
   $('foot').innerHTML = `<b>수박투어</b> · 태국 파타야 골프 전문 여행사 · 사업자번호 ${C.bizNo || ''}<br>한국 ${C.korea || ''} · 태국 ${C.thailand || ''} · 카카오톡 ${D.kakaoId}`;
@@ -639,7 +648,7 @@
     if (a.dataset.kakao) ev('kakao_click', { place: a.dataset.kakao, has_date: hasArr() ? 1 : 0 });
     else if (/^tel:/.test(a.getAttribute('href') || '')) ev('phone_click', { place: 'quote' });
   });
-  $('kakaoBtn').dataset.kakao = 'inquiry'; $('kakaolink').dataset.kakao = 'inquiry_retry';
+  $('kakaoBtn').dataset.kakao = 'inquiry'; if ($('qkakao')) $('qkakao').dataset.kakao = 'quote_box'; $('kakaolink').dataset.kakao = 'inquiry_retry';
   if ($('barkakao')) $('barkakao').addEventListener('click', () => ev('bar_inquiry_click', { has_date: hasArr() ? 1 : 0 }));
   if ($('arrhintbtn')) $('arrhintbtn').addEventListener('click', () => {
     ev('arrival_hint_click', { from_link: FUNNEL.fromLink ? 1 : 0 });

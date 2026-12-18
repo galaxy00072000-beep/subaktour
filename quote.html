@@ -111,10 +111,12 @@
   <div class="qh"><h2>예상 견적</h2><small id="qper"></small></div>
   <div class="chips" id="chips"></div>
   <div class="total"><div class="big" id="krw"></div>
-    <div class="sub"><span>바트 <b id="tot"></b></span><span>1인 <b id="pp"></b></span></div>
+    <div class="sub"><span><span id="totl">총</span> <b id="tot"></b></span><span id="ppw" hidden>동반 1인 <b id="pp"></b></span></div>
     <p class="warn" id="qwarn" hidden></p></div>
   <div class="lines"><table><tbody id="lines"></tbody></table></div>
-  <div class="qfoot"><a class="btn wide" href="#inquiry">이 견적으로 예약 문의</a>
+  <div class="qfoot"><a class="btn wide kakao" id="qkakao" href="https://pf.kakao.com/_FglKb/chat" target="_blank" rel="noopener">이 견적 그대로 카톡으로 보내기</a>
+  <p class="done" id="qkdone" hidden>견적 내용이 복사됐어요. 열린 카카오톡 채팅창에 붙여넣기 해서 보내 주세요.</p>
+  <a class="btn wide line" href="#inquiry">이름·연락처 남기고 예약 문의</a>
   <a class="btn wide line" href="#sheet">날짜별 견적서 보기 · 인쇄</a>
   <button type="button" class="btn wide line" id="shareBtn">견적 링크 복사 (일행에게 공유)</button>
   <p class="note" id="rate"></p></div>
@@ -190,7 +192,7 @@
 </div></section>
 
 <footer class="foot"><div class="in footin"><img src="images/logo.png" width="84" height="84" alt="수박투어 로고"><div id="foot"></div></div></footer>
-<div class="bar"><span>예상 <b id="barkrw"></b></span><span class="barbtns"><a href="#quote">견적 보기</a><a class="barkakao" href="#inquiry" id="barkakao">카톡 문의</a></span></div>
+<div class="bar"><span><span id="barl">예상</span> <b id="barkrw"></b></span><span class="barbtns"><a href="#quote">견적 보기</a><a class="barkakao" href="#inquiry" id="barkakao">카톡 문의</a></span></div>
 
 <!-- 요금·설정 (요금은 data/prices.js 에서 고칩니다) -->
 <script src="data/prices.js"></script>
