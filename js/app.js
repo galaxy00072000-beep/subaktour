@@ -31,7 +31,16 @@
   // 호텔마다 피크·연휴 날짜가 다르면 그 호텔의 peakDates/holidayDates를, 없으면 공통 날짜를 씀
   const isPeak = (iso, g) => ((g && g.peakDates) || D.dates.peak).includes(iso);
   const isHoliday = (iso, g) => ((g && g.holidayDates) || D.dates.holiday).includes(iso);
-  const golfTag = g => g.tag || (g.weekday < 2000 ? '가성비' : '');
+  const golfTag = g => g.tag || '';
+  // 골프장 3단계 (prices.js golfTiers). 단계에 없는 골프장은 '그 밖의 골프장'으로 묶음
+  const TIERS = (() => {
+    const t = (D.golfTiers || []).map((x, k) => ({ ...x, k, list: (x.golf || []).map(findGolf).filter(Boolean) }));
+    const inT = new Set(t.flatMap(x => x.list.map(g => g.name)));
+    const rest = D.golf.filter(g => !inT.has(g.name));
+    if (rest.length) t.push({ name: '그 밖의 골프장', desc: '', k: t.length, list: rest });
+    return t;
+  })();
+  const tierOf = name => TIERS.find(t => t.list.some(g => g.name === name));
   // 27홀 = 18홀 + 9홀 (9홀 요금이 있는 골프장만)
   // 그 날짜에 맞는 요금 (seasons 기간이면 그 요금으로 덮어씀: 4/1부터 비수기 등)
   const rateOn = (g, d) => { if (!g) return g; const s = (g.seasons || []).find(x => d >= x.from && d <= x.to); return s ? { ...g, ...s, inSeason: true } : g; };
@@ -201,7 +210,8 @@
     $('staywarn').hidden = !ww; $('staywarn').textContent = ww;
 
     // 날짜별 골프
-    const opts = sel => '<option value="">골프 없음</option>' + D.golf.map(g => `<option ${g.name === sel ? 'selected' : ''}>${g.name}</option>`).join('');
+    const opts = sel => '<option value="">골프 없음</option>' + TIERS.map(t => `<optgroup label="${t.name}${t.desc ? ` · ${t.desc}` : ''}">`
+      + t.list.map(g => `<option ${g.name === sel ? 'selected' : ''}>${g.name}</option>`).join('') + '</optgroup>').join('');
     let h = '';
     for (let i = 1; i <= S.nights; i++) {
       const d = addDay(arr, i), we = isWeekend(d), g = rateOn(findGolf(S.golf[i]), d);
@@ -220,14 +230,14 @@
     // 도착일이 없으면 기본(성수기) 주중 요금
     const ad = addDay(arr, S.active), awe = on && isWeekend(ad);
     $('gcount').textContent = on ? `${D.golf.length}곳 · ${md(ad)} ${awe ? '주말' : '주중'} 요금 기준` : `${D.golf.length}곳 · 주중 기본 요금 (주말·기간별로 달라요)`;
-    $('courses').innerHTML = D.golf.map((g0, i) => {
-      const g = on ? rateOn(g0, ad) : g0;
+    $('courses').innerHTML = TIERS.map(t => `<div class="tierhead t${t.k}"><b>${t.name}</b>${t.desc ? `<span>${t.desc}</span>` : ''}<em>${t.list.length}곳</em></div>` + t.list.map(g0 => {
+      const i = D.golf.indexOf(g0), g = on ? rateOn(g0, ad) : g0;
       const used = Object.entries(S.golf).filter(([k, v]) => v === g.name && Number(k) <= S.nights).map(([k]) => on ? md(addDay(arr, Number(k))) : `${Number(k) + 1}일차`);
       const p = awe ? g.weekend : g.weekday, tag = golfTag(g);
       return `<button type="button" class="course" data-course="${g.name}" aria-pressed="${used.length > 0}">${g.photo ? `<img src="${g.photo}" alt="${g.name}" loading="lazy">` : thumb(i, used.length > 0)}${tag ? `<span class="badge">${tag}</span>` : ''}${used.length ? `<span class="used">${used.join(' · ')}</span>` : ''}`
         + `<div class="cb"><b>${g.name}</b><span class="pr">1인 <strong>${fmt(p)}바트</strong> · 약 ${fmt(won(p))}원</span>`
         + (hasNine(g) ? `<span class="pr nine">27홀 +${fmt(awe ? g.nineWeekend : g.nineWeekday)}바트</span>` : '') + `</div></button>`;
-    }).join('');
+    }).join('')).join('');
 
     // 차량
     $('gmode').innerHTML = [['12h', `12시간 전용 ${fmt(D.cars[S.cls].day12h)}바트`], ['rt', `골프장 왕복 ${fmt(D.cars[S.cls].golfRoundTrip || 0)}바트`]]

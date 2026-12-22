@@ -80,6 +80,12 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .ghead{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 10px}
 .ghead span{font-size:14px;color:var(--quiet)}
 .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tierhead{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:10px 0 -2px;padding:6px 0 6px 12px;border-left:4px solid var(--rind,#1d6b36)}
+.tierhead:first-child{margin-top:0}
+.tierhead b{font-size:17px}
+.tierhead span{font-size:14px;color:var(--quiet)}
+.tierhead em{margin-left:auto;font-style:normal;font-size:13px;color:var(--quiet)}
+.tierhead.t0{border-left-color:#c9a227}.tierhead.t1{border-left-color:#1d6b36}.tierhead.t2{border-left-color:#e3344a}
 .course{position:relative;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--paper);cursor:pointer;text-align:left;font:inherit;color:var(--ink);padding:0}
 .course svg,.course img{display:block;width:100%;height:92px;object-fit:cover}
 .card img{display:block;width:calc(100% + 24px);height:96px;object-fit:cover;margin:-12px -12px 10px}
