@@ -236,3 +236,111 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--v2btn);outline-offs
 .v2pmap-list li b{display:block;color:var(--v2ink);font-size:15.5px}
 .v2pmap-note{margin-top:22px;font-size:13.5px;color:var(--v2q)}
 @media (max-width:900px){.v2pmap-list{grid-template-columns:1fr;gap:18px}}
+
+/* ===== 홈 새 디자인 (2026-12-23) — 수박 색: 껍질 초록 #1d6b36·짙은 초록 #0e3b1f·과육 빨강 #e3344a
+   단계 색은 쇼츠와 같게 고급 #c9962b · 중급 #2f6fd6 · 가성비 #2e9d5b. 기억할 한 가지 = 첫 화면 아래 수박 껍질 띠 ===== */
+.h3page{--rind:#1d6b36;--deep:#0e3b1f;--flesh:#e3344a;--tint:#f1f7f1;--ink:#17241c;--q:#5d6a61;--line:#d9e6da;background:#fff;color:var(--ink)}
+.h3page .v2nav{background:rgba(255,255,255,.9)}
+.h3page main,.h3page section,.h3page header,.h3page h1,.h3page h2,.h3page h3,.h3page p,.h3page b{word-break:keep-all;overflow-wrap:break-word}
+.h3page .v2book{background:var(--flesh)}
+.h3-hero{position:relative;height:min(88svh,780px);min-height:540px;overflow:hidden;color:#fff;background:var(--deep)}
+.h3-hero-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h3-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,59,31,.15) 30%,rgba(14,59,31,.78));pointer-events:none}
+.h3-hero-in{position:absolute;z-index:2;left:0;right:0;bottom:clamp(48px,9vh,96px);max-width:1160px;margin:auto;padding:0 max(5vw,20px)}
+.h3-kicker{margin:0 0 14px;font:600 15px "IBM Plex Sans KR",sans-serif;color:#ffd9de}
+.h3-hero h1{margin:0;font:900 clamp(38px,6.2vw,78px)/1.12 "Gothic A1",sans-serif;letter-spacing:-.035em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.h3-lead{margin:20px 0 0;max-width:34em;font:400 clamp(16px,1.5vw,19px)/1.7 "IBM Plex Sans KR",sans-serif}
+.h3-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.h3-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px "IBM Plex Sans KR",sans-serif;text-decoration:none;white-space:nowrap}
+.h3-btn-red{background:var(--flesh);color:#fff}
+.h3-btn-red:hover{background:#c92238}
+.h3-btn-white{background:#fff;color:var(--deep)}
+.h3-btn-line{border:2px solid var(--rind);color:var(--rind);background:#fff}
+.h3-btn:focus-visible,.h3-tabs button:focus-visible,.h3-posts a:focus-visible,.h3-card a:focus-visible{outline:3px solid #ffbf3c;outline-offset:3px}
+.h3-hero-cap{position:absolute;z-index:2;right:max(5vw,20px);top:18px;margin:0;font-size:12.5px;opacity:.8}
+/* 수박 껍질 띠: 짙은 초록 · 연두 · 흰 속 · 빨간 과육 */
+.h3-rind{height:22px;background:linear-gradient(180deg,var(--deep) 0 30%,#5fae4e 30% 52%,#f4fbef 52% 70%,var(--flesh) 70%)}
+.h3-sec{padding:clamp(64px,9vw,112px) 0}
+.h3-head{max-width:720px;margin-bottom:32px}
+.h3-head h2{margin:0;font:800 clamp(28px,3.4vw,40px)/1.25 "Gothic A1",sans-serif;letter-spacing:-.03em;color:var(--deep)}
+.h3-head p{margin:12px 0 0;font-size:16.5px;line-height:1.7;color:var(--q)}
+.h3-more{margin:28px 0 0}
+.h3-more a{color:var(--rind);font-weight:600;text-underline-offset:4px}
+/* 이번 주 코스 상태 */
+.h3-posts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.h3-posts a{display:block;height:100%;color:inherit;text-decoration:none;border-radius:16px;overflow:hidden;background:var(--tint);border:1px solid var(--line)}
+.h3-posts img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;padding:14px 14px 0;box-sizing:border-box;background:transparent}
+.h3-pdate{display:block;margin:16px 18px 6px;font-size:13.5px;font-weight:600;color:var(--flesh)}
+.h3-posts b{display:block;margin:0 18px 20px;font-size:16.5px;line-height:1.5;font-weight:600}
+.h3-posts a:hover b{text-decoration:underline;text-underline-offset:3px}
+/* 골프장 고르기 */
+.h3-golf{background:var(--tint)}
+.h3-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:26px}
+.h3-tabs button{--c:#555;cursor:pointer;text-align:left;padding:16px 18px;border-radius:14px;border:2px solid transparent;background:#fff;color:var(--ink);font:inherit}
+.h3-tabs button b{display:block;font:800 20px "Gothic A1",sans-serif;color:var(--c)}
+.h3-tabs button span{display:block;margin-top:4px;font-size:14px;color:var(--q)}
+.h3-tabs button[aria-selected="true"]{border-color:var(--c);box-shadow:0 6px 18px -10px var(--c)}
+.h3-tabs .t-hi,.h3-tags .t-hi{--c:#c9962b}.h3-tabs .t-mid,.h3-tags .t-mid{--c:#2f6fd6}.h3-tabs .t-val,.h3-tags .t-val{--c:#2e9d5b}
+.h3-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.h3-card{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden}
+.h3-card>img,.h3-nopic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.h3-nopic{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 16%,#fff)}
+.h3-nopic.t-hi{--c:#c9962b}.h3-nopic.t-mid{--c:#2f6fd6}.h3-nopic.t-val{--c:#2e9d5b}
+.h3-nopic span{font:800 24px "Gothic A1",sans-serif;color:var(--c)}
+.h3-card-b{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.h3-card h3{margin:0;font:800 20px "Gothic A1",sans-serif;letter-spacing:-.02em}
+.h3-where{margin-top:4px;font-size:14px;color:var(--q)}
+.h3-card p{margin:12px 0 0;font-size:15px;line-height:1.65}
+.h3-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:14px 0 0;padding:0}
+.h3-tags li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.h3-tags li[class]{background:var(--c);color:#fff;font-weight:700}
+.h3-card-btns{display:flex;gap:8px;margin-top:auto;padding-top:18px}
+.h3-card-btns a{flex:1;text-align:center;padding:11px 8px;border-radius:10px;font-size:14.5px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);color:var(--ink)}
+.h3-card-btns a.go{background:var(--rind);border-color:var(--rind);color:#fff}
+/* 3박 5일 흐름 */
+.h3-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.h3-steps li{position:relative;padding:0 22px 0 0}
+.h3-steps li::before{content:"";display:block;height:4px;margin:0 0 18px 0;background:var(--rind);border-radius:4px}
+.h3-steps li:last-child::before{background:var(--flesh)}
+.h3-day{display:inline-block;font-size:13.5px;font-weight:700;color:#fff;background:var(--rind);padding:4px 12px;border-radius:999px}
+.h3-steps li:last-child .h3-day{background:var(--flesh)}
+.h3-steps b{display:block;margin-top:12px;font:800 19px/1.35 "Gothic A1",sans-serif;color:var(--deep)}
+.h3-steps p{margin:8px 0 0;font-size:15px;line-height:1.7;color:var(--q)}
+.h3-inc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.h3-inc div{padding:20px 22px;border-radius:14px;background:var(--tint)}
+.h3-inc b{font-size:16px}
+.h3-inc p{margin:6px 0 0;font-size:15px;line-height:1.7;color:var(--q)}
+/* 숙소 */
+.h3-stay{background:var(--tint)}
+.h3-stay .v2gal{padding:0}
+/* 끝 띠 */
+.h3-end{background:var(--deep);color:#fff;padding:clamp(56px,8vw,88px) 0}
+.h3-end-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.h3-end h2{margin:0;font:800 clamp(24px,2.8vw,32px)/1.3 "Gothic A1",sans-serif;letter-spacing:-.02em}
+.h3-end p{margin:10px 0 0;max-width:36em;font-size:16px;line-height:1.7;color:#d6e8d8}
+.h3-end p a{color:#fff}
+.h3-end-btns{display:flex;flex-wrap:wrap;gap:10px}
+.h3-end .h3-btn-line{background:transparent;border-color:#9cc9a4;color:#fff}
+@media (max-width:900px){
+  .h3-cards{grid-template-columns:1fr 1fr}
+  .h3-steps{grid-template-columns:1fr 1fr;row-gap:30px}
+}
+@media (max-width:560px){
+  .h3-hero{height:86svh;min-height:520px}
+  .h3-hero-cap{top:auto;bottom:10px;right:16px;font-size:11.5px}
+  .h3-cta .h3-btn{flex:1 1 100%}
+  .h3-posts{grid-template-columns:1fr;gap:14px}
+  .h3-posts a{display:grid;grid-template-columns:110px 1fr;grid-template-rows:auto 1fr;align-items:start}
+  .h3-posts img{grid-row:1/3;width:110px;height:110px;padding:8px}
+  .h3-hero h1{font-size:clamp(30px,8.6vw,38px)}
+  .h3-pdate{margin:12px 14px 4px}
+  .h3-posts b{margin:0 14px 12px;font-size:15px}
+  .h3-tabs{gap:6px}
+  .h3-tabs button{padding:12px 10px;text-align:center}
+  .h3-tabs button span{font-size:12px}
+  .h3-cards{grid-template-columns:1fr}
+  .h3-steps{grid-template-columns:1fr}
+  .h3-inc{grid-template-columns:1fr}
+  .h3-end-btns .h3-btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){.h3-hero-v.still{display:none}.h3-hero{background:var(--deep) url(../images/home/hero-ws.jpg) center/cover}}
