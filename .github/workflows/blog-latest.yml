@@ -1,0 +1,26 @@
+name: blog-latest
+on:
+  schedule:
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/블로그최신글.py data/blog-latest.js
+        env:
+          PYTHONUTF8: "1"
+      - name: commit if changed
+        run: |
+          if git diff --quiet -- data/blog-latest.js; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/blog-latest.js
+          git commit -m "blog latest auto update"
+          git push
